@@ -1,0 +1,80 @@
+<view class="container">
+  <view class="search-bar">
+    <van-search value="{{ keyword }}" placeholder="搜索用户姓名" use-action-slot bind:change="onSearchChange" bind:search="onSearch">
+      <view slot="action" bind:tap="onSearch">搜索</view>
+    </van-search>
+  </view>
+
+  <view class="staff-list">
+    <view class="staff-card" wx:for="{{staffList}}" wx:key="_id">
+      <view class="card-header">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="info">
+          <view class="name-row">
+            <text class="name">{{item.name}}</text>
+            <van-tag type="primary" wx:if="{{item.title}}">{{item.title}}</van-tag>
+            <van-tag type="danger" style="margin-left:10rpx;" wx:if="{{item.role === 'manager'}}">店长</van-tag>
+            <van-tag type="warning" style="margin-left:10rpx;" wx:if="{{item.role === 'admin'}}">超管</van-tag>
+            <van-tag type="success" style="margin-left:10rpx;" wx:if="{{item.role === 'staff'}}">技师</van-tag>
+            <van-tag type="default" style="margin-left:10rpx;" wx:if="{{item.role === 'customer' || !item.role}}">顾客</van-tag>
+          </view>
+        </view>
+        <view class="action-btn" bindtap="editStaff" data-index="{{index}}">
+          管理与赋权
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Edit Popup -->
+  <van-popup show="{{showPopup}}" position="bottom" bind:close="onClosePopup" custom-style="height: 85%;">
+    <view class="popup-header">
+      <text class="popup-title">人员管理与赋权</text>
+      <van-icon name="cross" bindtap="onClosePopup" />
+    </view>
+    <scroll-view scroll-y style="height: calc(100% - 160rpx);">
+      <van-cell-group>
+        <van-field label="姓名/昵称" value="{{currentForm.name}}" placeholder="用户姓名" bind:change="onInput" data-field="name" />
+        
+        <picker bindchange="onRoleChange" range="{{roleLabels}}">
+          <van-cell title="系统角色" is-link value="{{currentForm.roleLabel || '顾客'}}" />
+        </picker>
+        
+        <picker bindchange="onStoreChange" range="{{storeNames}}">
+          <van-cell title="归属门店" is-link value="{{currentForm.storeName || '请选择'}}" />
+        </picker>
+
+        <!-- 仅当是技师或店长时，才显示详细信息和技能 -->
+        <block wx:if="{{currentForm.role === 'staff' || currentForm.role === 'manager'}}">
+          <van-field label="对外头衔" value="{{currentForm.title}}" placeholder="如: 高级美甲师" bind:change="onInput" data-field="title" />
+          <van-field label="个人简介" value="{{currentForm.desc}}" placeholder="简短介绍..." bind:change="onInput" data-field="desc" />
+          
+          <view style="padding: 20rpx 32rpx; font-size: 28rpx; color: #666; background: #f7f8fa;">可做服务项目 (绑定技能)</view>
+          
+          <view wx:if="{{services.length === 0}}" style="padding: 30rpx; text-align: center; color: #999; font-size: 26rpx;">
+            请先选择归属门店，或该门店暂无服务项目
+          </view>
+          
+          <van-checkbox-group wx:else value="{{ currentForm.serviceIds }}" bind:change="onServiceChange">
+            <van-cell-group>
+              <van-cell
+                wx:for="{{ services }}"
+                wx:key="_id"
+                title="{{ item.name }}"
+                clickable
+                data-name="{{ item._id }}"
+                bind:click="toggleService"
+              >
+                <van-checkbox slot="right-icon" name="{{ item._id }}" checked-color="var(--theme-color)" />
+              </van-cell>
+            </van-cell-group>
+          </van-checkbox-group>
+        </block>
+
+      </van-cell-group>
+    </scroll-view>
+    <view class="popup-footer" style="position: absolute; bottom: 0; width: 100%; box-sizing: border-box;">
+      <van-button type="primary" block color="#1f1f1f" bindtap="onSave">保存修改</van-button>
+    </view>
+  </van-popup>
+</view>

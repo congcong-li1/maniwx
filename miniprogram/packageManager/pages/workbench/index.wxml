@@ -1,0 +1,66 @@
+<view class="container">
+
+  <!-- 头部信息栏 -->
+  <view class="manager-header">
+    <view class="manager-info">
+      <view class="store-name">{{currentStore.name || '选择您的门店'}}</view>
+      <view class="manager-name">店长：{{currentUser.nickname || currentUser.name || '未登录'}}</view>
+    </view>
+    <view class="switch-store" bindtap="showStorePicker">切换门店</view>
+  </view>
+  
+  <!-- 门店选择弹窗 -->
+  <van-action-sheet
+    show="{{ showStorePicker }}"
+    actions="{{ storeActions }}"
+    bind:close="onCloseStorePicker"
+    bind:select="onSelectStore"
+    title="请选择要管理的门店"
+  />
+
+  <!-- 门店数据实时大盘 -->
+  <view class="data-board">
+    <view class="board-title">今日实时营业数据</view>
+    <view class="board-grid">
+      <view class="data-item">
+        <view class="data-num highlight">¥{{todayRevenue}}</view>
+        <view class="data-label">今日营收</view>
+      </view>
+      <view class="data-item">
+        <view class="data-num">{{todayOrders}}</view>
+        <view class="data-label">今日订单</view>
+      </view>
+      <view class="data-item">
+        <view class="data-num">{{todayNewMembers}}</view>
+        <view class="data-label">新增会员</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 店长核心功能区 -->
+  <view class="menu-section">
+    <van-cell-group inset>
+      <van-cell title="服务项目管理" icon="flower-o" is-link url="/packageAdmin/pages/service_manage/index" label="上下架及编辑本门店铺的服务项" />
+      <van-cell title="零售商品库管理" icon="bag-o" is-link url="/packageAdmin/pages/product_manage/index" label="管理门店实体商品库及库存" />
+      <van-cell title="门店排班管理" icon="calendar-o" is-link label="管理技师工作时间与休息日" />
+      <van-cell title="技师团队管理" icon="friends-o" is-link url="/packageManager/pages/staff_manage/index" label="添加/编辑技师，配置系统权限角色" />
+      <van-cell title="会员体系管理" icon="vip-card-o" is-link label="发放优惠券，处理客诉" />
+      <van-cell title="订单异常处理" icon="warning-o" is-link label="处理退款、换人等异常单" />
+    </van-cell-group>
+  </view>
+
+  <!-- 技师在岗状态 -->
+  <view class="status-section">
+    <view class="section-title">技师今日在岗状态</view>
+    <view class="tech-list">
+      <view class="tech-card" wx:for="{{techStatus}}" wx:key="id">
+        <image src="{{item.avatar}}" class="tech-avatar" />
+        <view class="tech-info">
+          <view class="tech-name">{{item.name}}</view>
+          <view class="tech-status {{item.isBusy ? 'busy' : 'free'}}">{{item.isBusy ? '服务中' : '空闲'}}</view>
+        </view>
+        <view class="tech-time" wx:if="{{item.isBusy}}">预计 {{item.finishTime}} 结束</view>
+      </view>
+    </view>
+  </view>
+</view>

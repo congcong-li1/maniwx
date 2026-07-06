@@ -1,0 +1,125 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 120rpx;
+}
+
+
+
+
+
+.grid-menu {
+  display: flex;
+  background: #fff;
+  padding: 40rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+.grid-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.icon-wrap {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+.c1 { background: #ff7875; }
+.c2 { background: #69c0ff; }
+.c3 { background: #ff9c6e; }
+.c4 { background: #b37feb; }
+.grid-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  padding: 20rpx 30rpx;
+}
+
+.activity-list {
+  padding: 0 30rpx;
+}
+.act-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.02);
+}
+.act-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.act-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+.act-status {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+.act-status.on {
+  background: #e6f7ff;
+  color: #1890ff;
+}
+
+.act-body {
+  padding: 20rpx 0;
+  border-top: 1px dashed #eee;
+  border-bottom: 1px dashed #eee;
+  margin-bottom: 20rpx;
+}
+.act-data {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+.divider {
+  color: #eee;
+  margin: 0 10rpx;
+}
+.act-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.act-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+}
+.btn {
+  font-size: 24rpx;
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+  border: 1px solid #ccc;
+  color: #666;
+}
+.btn.primary {
+  border-color: #1f1f1f;
+  color: #1f1f1f;
+}
+
+.bottom-action {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 40rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+}

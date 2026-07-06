@@ -1,0 +1,44 @@
+<view class="container">
+
+  <view class="content">
+    <view class="balance-card">
+      <view class="card-bg"></view>
+      <view class="balance-title">当前余额 (元)</view>
+      <view class="balance-val">{{balance}}</view>
+    </view>
+
+    <view class="recharge-section">
+      <view class="section-title">选择充值金额，享超值赠送</view>
+      <view class="plan-grid">
+        <view class="plan-item {{selectedPlan === item.id ? 'active' : ''}}" 
+              wx:for="{{plans}}" wx:key="id" 
+              bindtap="onSelectPlan" data-id="{{item.id}}">
+          <view class="plan-price">¥{{item.price}}</view>
+          <view class="plan-give" wx:if="{{item.give}}">赠送 ¥{{item.give}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="rights-section">
+      <view class="section-title">充值特权</view>
+      <view class="right-list">
+        <view class="right-item">
+          <van-icon name="discount" size="24px" color="#FFE4A0" />
+          <view class="right-text">项目享会员折扣</view>
+        </view>
+        <view class="right-item">
+          <van-icon name="gift-o" size="24px" color="#FFE4A0" />
+          <view class="right-text">生日专属礼包</view>
+        </view>
+        <view class="right-item">
+          <van-icon name="points" size="24px" color="#FFE4A0" />
+          <view class="right-text">消费双倍积分</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <van-button type="primary" block color="#333" bindtap="onRecharge">立即充值 ¥{{payAmount}}</van-button>
+  </view>
+</view>

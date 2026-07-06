@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px;">
+    <view class="nav-back-wrap" bindtap="goBack">
+      <van-icon name="arrow-left" size="20px" class="nav-back" />
+    </view>
+    <view class="nav-title">发布灵感</view>
+  </view>
+
+  <view class="content" style="padding-top: {{statusBarHeight + navBarHeight}}px;">
+    <view class="upload-section">
+      <van-uploader file-list="{{ fileList }}" bind:after-read="afterRead" bind:delete="deleteFile" max-count="9" />
+    </view>
+
+    <view class="form-section">
+      <view class="input-title-wrapper">
+        <input class="title-input" placeholder="填写标题会有更多赞哦~" placeholder-class="placeholder-style" bindinput="onTitleInput" />
+      </view>
+      <view class="input-desc-wrapper">
+        <textarea class="desc-input" placeholder="添加正文，分享你的变美心得..." placeholder-class="placeholder-style" bindinput="onDescInput"></textarea>
+      </view>
+    </view>
+
+    <view class="options-section">
+      <van-cell title="关联服务" is-link value="选择服务" icon="shop-o" />
+      <van-cell title="位置信息" is-link value="添加位置" icon="location-o" />
+    </view>
+
+    <view class="bottom-btn-wrapper">
+      <view class="publish-btn" bindtap="doPublish">发布</view>
+    </view>
+  </view>
+</view>

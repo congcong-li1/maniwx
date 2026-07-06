@@ -1,0 +1,73 @@
+page { background: #f7f8fa; padding-bottom: 120rpx; }
+.tech-header {
+  background: #fff;
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+}
+.tech-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 80rpx;
+  margin-right: 30rpx;
+}
+.tech-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+.tech-desc {
+  font-size: 26rpx;
+  color: #666;
+}
+.tech-stats {
+  display: flex;
+  background: #fff;
+  padding: 30rpx 0;
+  margin-bottom: 20rpx;
+}
+.stat-item {
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid #eee;
+}
+.stat-item:last-child { border-right: none; }
+.stat-item .val {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+.stat-item .label {
+  font-size: 24rpx;
+  color: #999;
+}
+.service-list { padding: 20rpx; background: #fff; }
+.service-item {
+  display: flex;
+  margin-bottom: 30rpx;
+}
+.service-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+}
+.service-detail { flex: 1; position: relative; }
+.s-name { font-size: 30rpx; font-weight: bold; margin-bottom: 20rpx; }
+.s-price { color: #ff4d4f; font-size: 32rpx; font-weight: bold; }
+.service-detail van-button { position: absolute; right: 0; bottom: 0; }
+.review-list { padding: 20rpx; background: #fff; }
+.review-item { margin-bottom: 30rpx; border-bottom: 1px solid #eee; padding-bottom: 20rpx; }
+.r-user { font-size: 28rpx; font-weight: bold; display: flex; justify-content: space-between; margin-bottom: 10rpx; }
+.r-content { font-size: 26rpx; color: #333; line-height: 1.5; margin-bottom: 10rpx; }
+.r-time { font-size: 24rpx; color: #999; text-align: right; }
+.bottom-action {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 40rpx;
+  background: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+}

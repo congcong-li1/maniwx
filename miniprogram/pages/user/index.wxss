@@ -1,0 +1,132 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 40rpx;
+}
+
+.header-section {
+  position: relative;
+  width: 100%;
+  height: 480rpx;
+  background: linear-gradient(to bottom, #FFF0F5, var(--background-color));
+  padding: 160rpx 40rpx 0;
+  box-sizing: border-box;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  margin-right: 30rpx;
+  background: #eee;
+}
+.info-content {
+  flex: 1;
+}
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 10rpx;
+}
+.vip-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #333;
+  color: #FFE4A0;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  gap: 6rpx;
+}
+.setting-icon {
+  color: var(--text-color-secondary);
+}
+.login-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.vip-card {
+  position: absolute;
+  bottom: 0;
+  left: 40rpx;
+  right: 40rpx;
+  height: 180rpx;
+  background: linear-gradient(135deg, #333333, #1a1a1a);
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 30rpx;
+  box-sizing: border-box;
+  color: #FFE4A0;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  gap: 10rpx;
+}
+.card-action {
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+}
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+}
+.asset-item {
+  text-align: center;
+}
+.asset-val {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 6rpx;
+}
+.asset-label {
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+.order-section {
+  background: var(--card-bg);
+  margin: 30rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.order-grid {
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx 0;
+}
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 24rpx;
+  color: var(--text-color-secondary);
+  gap: 16rpx;
+}
+
+.menu-section {
+  margin: 30rpx 0;
+}
+.van-cell-group__inset {
+  margin: 0 30rpx !important;
+}
+
+.admin-entry {
+  margin: 60rpx 30rpx;
+}

@@ -1,0 +1,81 @@
+<view class="container">
+  <!-- 轮播图 / 大图 -->
+  <swiper class="post-swiper" indicator-dots="{{true}}" autoplay="{{false}}" circular="{{false}}">
+    <swiper-item wx:for="{{post.images}}" wx:key="*this">
+      <image src="{{item}}" mode="aspectFit" class="swiper-img" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 作者信息栏 -->
+  <view class="author-bar">
+    <image src="{{post.authorAvatar}}" class="author-avatar" />
+    <view class="author-info">
+      <view class="author-name">{{post.authorName}}</view>
+      <view class="author-meta">{{post.publishTime}}</view>
+    </view>
+    <view class="follow-btn {{isFollowed ? 'followed' : ''}}" bindtap="toggleFollow">
+      {{isFollowed ? '已关注' : '关注'}}
+    </view>
+  </view>
+
+  <!-- 内容区 -->
+  <view class="content-section">
+    <view class="post-title">{{post.title}}</view>
+    <view class="post-content">{{post.content}}</view>
+    <view class="post-tags">
+      <text class="tag" wx:for="{{post.tags}}" wx:key="*this">#{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 关联的技师与服务 -->
+  <view class="relation-section" wx:if="{{post.relatedService || post.relatedTech}}">
+    <view class="section-title">秀场同款</view>
+    <view class="relation-card">
+      <image src="{{post.relatedService.image}}" class="relation-img" mode="aspectFill" />
+      <view class="relation-info">
+        <view class="relation-name">{{post.relatedService.name}}</view>
+        <view class="relation-tech" wx:if="{{post.relatedTech}}">服务技师：{{post.relatedTech.name}}</view>
+        <view class="relation-price">¥{{post.relatedService.price}}</view>
+      </view>
+      <view class="relation-btn" bindtap="goBookSame">预约同款</view>
+    </view>
+  </view>
+
+  <!-- 评论区 -->
+  <view class="comment-section">
+    <view class="section-title">共 {{post.comments.length}} 条评论</view>
+    <view class="comment-list">
+      <view class="comment-item" wx:for="{{post.comments}}" wx:key="id">
+        <image src="{{item.avatar}}" class="comment-avatar" />
+        <view class="comment-body">
+          <view class="comment-name">{{item.name}}</view>
+          <view class="comment-text">{{item.text}}</view>
+          <view class="comment-time">{{item.time}}</view>
+        </view>
+        <view class="comment-like">
+          <van-icon name="like-o" /> {{item.likes}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部交互栏 -->
+  <view class="bottom-bar">
+    <view class="input-box">
+      <van-icon name="edit" /> 说点什么...
+    </view>
+    <view class="action-box">
+      <view class="action-item" bindtap="toggleLike">
+        <van-icon name="{{isLiked ? 'like' : 'like-o'}}" color="{{isLiked ? '#ee0a24' : ''}}" size="24px" />
+        <text>{{post.likes || 0}}</text>
+      </view>
+      <view class="action-item" bindtap="toggleFav">
+        <van-icon name="{{isFav ? 'star' : 'star-o'}}" color="{{isFav ? '#ff976a' : ''}}" size="24px" />
+        <text>{{post.favs || 0}}</text>
+      </view>
+      <view class="action-item">
+        <van-icon name="share-o" size="24px" />
+      </view>
+    </view>
+  </view>
+</view>

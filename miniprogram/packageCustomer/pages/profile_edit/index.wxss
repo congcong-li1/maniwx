@@ -1,0 +1,35 @@
+page {
+  background-color: var(--background-color);
+}
+.container {
+  padding: 40rpx 0;
+}
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 60rpx;
+}
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.edit-hint {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 16rpx;
+}
+.form-group {
+  margin-bottom: 60rpx;
+}
+.save-btn-wrapper {
+  margin: 0 40rpx;
+}
+.save-btn {
+  border-radius: 44rpx !important;
+  font-weight: bold;
+}

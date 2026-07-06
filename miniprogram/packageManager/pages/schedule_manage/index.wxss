@@ -1,0 +1,140 @@
+page {
+  background-color: #fff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+.date-scroll-wrap {
+  height: 140rpx;
+  background: #f7f8fa;
+  display: flex;
+  align-items: center;
+}
+.date-scroll {
+  white-space: nowrap;
+  padding: 0 20rpx;
+}
+.date-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 110rpx;
+  margin: 0 10rpx;
+  border-radius: 16rpx;
+  background: #fff;
+}
+.date-item.active {
+  background: var(--theme-color);
+  color: #fff;
+}
+.day-text {
+  font-size: 24rpx;
+  margin-bottom: 8rpx;
+}
+.date-text {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.schedule-grid {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  border-top: 1px solid #eee;
+}
+
+.time-axis {
+  width: 100rpx;
+  background: #fafafa;
+  border-right: 1px solid #eee;
+  padding-top: 100rpx; /* header offset */
+}
+.time-slot {
+  height: 100rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #999;
+  border-bottom: 1px solid #eee;
+  box-sizing: border-box;
+  padding-top: 10rpx;
+}
+
+.tech-scroll {
+  flex: 1;
+  white-space: nowrap;
+}
+.tech-col {
+  display: inline-block;
+  width: 200rpx;
+  border-right: 1px solid #eee;
+  vertical-align: top;
+}
+.tech-header {
+  height: 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  border-bottom: 1px solid #eee;
+}
+.tech-avatar {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  margin-bottom: 4rpx;
+}
+.tech-name {
+  font-size: 22rpx;
+  color: #333;
+}
+
+.tech-body {
+  position: relative;
+}
+.cell {
+  height: 100rpx;
+  border-bottom: 1px solid #eee;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.booking-block {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  right: 4rpx;
+  height: 192rpx; /* span 2 slots */
+  background: #e6f7ff;
+  border-left: 6rpx solid #1890ff;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #1890ff;
+  padding: 10rpx;
+  box-sizing: border-box;
+  z-index: 10;
+  overflow: hidden;
+  white-space: normal;
+}
+.booking-block.rest {
+  background: #f5f5f5;
+  border-left-color: #999;
+  color: #666;
+  height: 92rpx;
+}
+
+.bottom-action {
+  padding: 20rpx 40rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  border-top: 1px solid #eee;
+}

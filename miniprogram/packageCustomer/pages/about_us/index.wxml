@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="logo-section">
+    <image class="logo" src="https://via.placeholder.com/200/FFF0F5/FFB3C6?text=LOGO" mode="aspectFit" />
+    <view class="app-name">高定美业</view>
+    <view class="app-version">Version 1.0.0</view>
+  </view>
+
+  <van-cell-group inset custom-class="info-group">
+    <van-cell title="官方微信" value="Meiye_Official" is-link />
+    <van-cell title="客服热线" value="400-888-8888" is-link />
+    <van-cell title="商务合作" value="bd@meiye.com" is-link />
+  </van-cell-group>
+
+  <view class="copyright">
+    <view>Copyright © 2026 美业高定</view>
+    <view>All Rights Reserved</view>
+  </view>
+</view>

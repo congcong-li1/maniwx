@@ -1,0 +1,37 @@
+<view class="container">
+
+  <view class="settings-wrap">
+    <view class="section-title">基础配置</view>
+    <van-cell-group inset>
+      <van-cell title="品牌名称" value="{{settings.name}}" is-link bindtap="editField" data-field="name" data-title="品牌名称" />
+      <van-cell title="客服电话" value="{{settings.phone}}" is-link bindtap="editField" data-field="phone" data-title="客服电话" />
+      <van-cell title="退款规则" value="{{settings.refund}}" is-link bindtap="editField" data-field="refund" data-title="退款规则" />
+    </van-cell-group>
+
+    <view class="section-title">会员机制</view>
+    <van-cell-group inset>
+      <van-cell title="会员等级规则说明" value="{{settings.levelRule}}" is-link bindtap="editField" data-field="levelRule" data-title="会员规则说明" />
+    </van-cell-group>
+
+    <view class="section-title">安全与权限</view>
+    <van-cell-group inset>
+      <van-cell title="管理员账号管理" is-link bindtap="navTo" data-url="/packageAdmin/pages/admin_manage/index" />
+      <van-cell title="操作日志查询" is-link />
+      <van-cell title="系统数据备份" is-link />
+    </van-cell-group>
+
+    <view class="section-title">其他</view>
+    <van-cell-group inset>
+      <van-cell title="用户服务协议" is-link />
+      <van-cell title="隐私政策" is-link />
+    </van-cell-group>
+  </view>
+
+  <view class="bottom-action">
+    <van-button type="danger" block plain bindtap="logout">退出登录</van-button>
+  </view>
+
+  <van-dialog use-slot title="修改{{editTitle}}" show="{{ showEditDialog }}" show-cancel-button bind:close="onDialogClose" bind:confirm="onDialogConfirm">
+    <van-field value="{{ editValue }}" border="{{ false }}" bind:change="onEditValueChange" />
+  </van-dialog>
+</view>

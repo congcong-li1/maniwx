@@ -1,0 +1,9 @@
+<view class="container">
+  <van-cell-group inset custom-class="group">
+    <van-cell title="微信绑定" value="{{wechatBound ? '已绑定' : '未绑定'}}" is-link bindtap="bindWechat" />
+  </van-cell-group>
+  
+  <van-cell-group inset custom-class="group">
+    <van-cell title="注销账号" is-link bindtap="deleteAccount" />
+  </van-cell-group>
+</view>

@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="custom-nav">
+    <view class="nav-title">灵感秀场</view>
+  </view>
+
+  <view class="content">
+    <van-tabs active="{{ activeTab }}" bind:change="onTabChange" color="var(--theme-color)" sticky offset-top="88rpx">
+      <van-tab title="推荐" name="recommend">
+        <view class="waterfall-container">
+          <!-- 左列 -->
+          <view class="waterfall-column">
+            <view class="post-card" wx:for="{{leftList}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+              <image src="{{item.image}}" mode="widthFix" class="post-image" />
+              <view class="post-content">
+                <view class="post-title">{{item.title}}</view>
+                <view class="post-footer">
+                  <view class="post-author">
+                    <image src="{{item.authorAvatar}}" class="author-avatar" />
+                    <text class="author-name">{{item.authorName}}</text>
+                  </view>
+                  <view class="post-likes">
+                    <van-icon name="like-o" />
+                    <text>{{item.likes}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+          <!-- 右列 -->
+          <view class="waterfall-column">
+            <view class="post-card" wx:for="{{rightList}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+              <image src="{{item.image}}" mode="widthFix" class="post-image" />
+              <view class="post-content">
+                <view class="post-title">{{item.title}}</view>
+                <view class="post-footer">
+                  <view class="post-author">
+                    <image src="{{item.authorAvatar}}" class="author-avatar" />
+                    <text class="author-name">{{item.authorName}}</text>
+                  </view>
+                  <view class="post-likes">
+                    <van-icon name="like-o" />
+                    <text>{{item.likes}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </van-tab>
+      
+      <van-tab title="最新" name="latest">
+        <view class="empty-state">
+          <van-icon name="photo-o" size="48px" color="var(--text-color-muted)" />
+          <view class="empty-text">下拉刷新最新内容...</view>
+        </view>
+      </van-tab>
+      
+      <van-tab title="关注" name="following">
+        <view class="empty-state">
+          <van-icon name="contact" size="48px" color="var(--text-color-muted)" />
+          <view class="empty-text">您还没有关注的技师或用户</view>
+        </view>
+      </van-tab>
+    </van-tabs>
+  </view>
+
+  <!-- 悬浮发布按钮 -->
+  <view class="fab-btn" bindtap="goPublish">
+    <van-icon name="plus" size="24px" color="#fff" />
+  </view>
+</view>

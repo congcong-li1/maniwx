@@ -1,0 +1,31 @@
+<view class="container">
+
+  <view class="form-container">
+    <view class="section-title">基本信息</view>
+    <van-cell-group inset>
+      <van-field label="优惠券名称" placeholder="如: 新客专享50元代金券" value="{{couponName}}" bind:change="onNameChange" />
+      <van-cell title="券类型" is-link value="{{type === '满减' ? '满减券' : '直降券'}}" bindtap="chooseType" />
+      
+      <van-field label="面额(元)" placeholder="请输入优惠金额" type="digit" value="{{amount}}" bind:change="onAmountChange" />
+      <van-field wx:if="{{type === '满减'}}" label="使用门槛" placeholder="如: 满100元可用" type="digit" value="{{threshold}}" bind:change="onThresholdChange" />
+    </van-cell-group>
+
+    <view class="section-title">发放与核销规则</view>
+    <van-cell-group inset>
+      <van-field label="发放数量" placeholder="输入总数量，0为无限制" type="number" value="{{stock}}" bind:change="onStockChange" />
+      <van-cell title="每人限领" is-link value="{{limitPerUser}} 张" bindtap="chooseLimit" />
+      <van-cell title="有效期至" is-link value="{{expireDate || '请选择截止日期'}}" bindtap="chooseDate" />
+    </van-cell-group>
+
+    <view class="section-title">状态控制</view>
+    <van-cell-group inset>
+      <van-cell title="立刻生效" center>
+        <van-switch slot="right-icon" checked="{{isActive}}" size="24px" active-color="#1f1f1f" bind:change="onActiveChange" />
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <view class="bottom-action">
+    <van-button type="primary" block color="#1f1f1f" bindtap="saveCoupon">确认并发布优惠券</van-button>
+  </view>
+</view>

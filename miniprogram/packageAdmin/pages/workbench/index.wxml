@@ -1,0 +1,60 @@
+<view class="container">
+
+  <!-- 品牌总览 -->
+  <view class="admin-header">
+    <view class="brand-title">美业品牌数字化经营大盘</view>
+    <view class="brand-subtitle">包含全门店聚合数据</view>
+  </view>
+
+  <!-- 核心数据看板 -->
+  <view class="dashboard-section">
+    <view class="section-title">核心数据 (本月)</view>
+    <view class="dash-grid">
+      <view class="dash-item">
+        <view class="dash-val">¥{{stats.revenue}}</view>
+        <view class="dash-label">总营收</view>
+      </view>
+      <view class="dash-item">
+        <view class="dash-val">{{stats.orders}}</view>
+        <view class="dash-label">服务单数</view>
+      </view>
+      <view class="dash-item">
+        <view class="dash-val">¥{{stats.recharge}}</view>
+        <view class="dash-label">会员充值</view>
+      </view>
+      <view class="dash-item">
+        <view class="dash-val">{{stats.newMembers}}</view>
+        <view class="dash-label">新增客源</view>
+      </view>
+    </view>
+  </view>
+
+
+
+  <!-- 门店排行简报 -->
+  <view class="rank-section">
+    <view class="section-title">各门店业绩排行</view>
+    <view class="rank-list">
+      <view class="rank-item" wx:for="{{storeRanks}}" wx:key="id">
+        <view class="rank-num {{index < 3 ? 'top3' : ''}}">{{index + 1}}</view>
+        <view class="rank-name">{{item.name}}</view>
+        <view class="rank-val">¥{{item.revenue}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 后台管理模块 -->
+  <view class="admin-modules">
+    <view class="section-title">系统配置与管理</view>
+    <van-grid column-num="4" border="{{false}}">
+      <van-grid-item icon="friends-o" text="人员管理" url="/packageManager/pages/staff_manage/index" />
+      <van-grid-item icon="shop-o" text="门店管理" url="/packageAdmin/pages/store_manage/index" />
+      <van-grid-item icon="apps-o" text="业务线配置" url="/packageAdmin/pages/biz_manage/index" />
+      <van-grid-item icon="flower-o" text="服务项目" url="/packageAdmin/pages/service_manage/index" />
+      <van-grid-item icon="bag-o" text="商品库管理" url="/packageAdmin/pages/product_manage/index" />
+      <van-grid-item icon="balance-list-o" text="财务对账" url="/packageAdmin/pages/finance/index" />
+      <van-grid-item icon="vip-card-o" text="会员管理" url="/packageManager/pages/member_manage/index" />
+      <van-grid-item icon="photo-o" text="首页轮播图" url="/packageAdmin/pages/banner_manage/index" />
+    </van-grid>
+  </view>
+</view>

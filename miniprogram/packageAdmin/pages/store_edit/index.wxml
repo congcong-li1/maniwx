@@ -1,0 +1,32 @@
+<view class="container">
+
+  <view class="form-container">
+    <view class="section-title">基础信息</view>
+    <van-cell-group inset>
+      <van-field label="门店名称" placeholder="请输入门店名称" value="{{storeName}}" bind:change="onNameChange" />
+      <van-field label="联系电话" placeholder="请输入门店座机/手机" type="number" value="{{storePhone}}" bind:change="onPhoneChange" />
+      <van-cell title="门店主图" is-link bind:click="uploadImage">
+        <view slot="right-icon" class="img-slot">
+          <image src="{{storeImage}}" class="upload-img" mode="aspectFill" wx:if="{{storeImage}}" />
+          <van-icon name="photograph" size="24px" color="#999" wx:else />
+        </view>
+      </van-cell>
+    </van-cell-group>
+
+    <view class="section-title">营业信息</view>
+    <van-cell-group inset>
+      <van-cell title="营业状态" center>
+        <van-switch slot="right-icon" checked="{{isOpen}}" size="24px" active-color="#1f1f1f" bind:change="onStatusChange" />
+      </van-cell>
+      <van-cell title="营业时间" value="{{openTime || '点击选择'}}" is-link bindtap="chooseTime" />
+      <van-field label="详细地址" placeholder="请选择或输入详细地址" value="{{address}}" bind:change="onAddressChange">
+        <van-icon slot="right-icon" name="location-o" size="20px" color="#1890ff" bindtap="chooseLocation" />
+      </van-field>
+    </van-cell-group>
+  </view>
+
+  <view class="bottom-action">
+    <van-button type="primary" block color="#1f1f1f" bindtap="saveStore">保存门店信息</van-button>
+    <van-button type="default" block custom-class="del-btn" bindtap="deleteStore" wx:if="{{isEdit}}">删除该门店</van-button>
+  </view>
+</view>

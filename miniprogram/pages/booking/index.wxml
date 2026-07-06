@@ -1,0 +1,73 @@
+<view class="container">
+  <view class="custom-nav">
+    <view class="nav-title">在线预约</view>
+  </view>
+
+  <view class="content">
+    <van-tabs active="{{ bookingMode }}" bind:change="onModeChange" color="var(--theme-color)" title-active-color="var(--theme-color)" sticky offset-top="88rpx">
+      <!-- 模式一：按服务预约 -->
+      <van-tab title="选服务" name="service">
+        <view class="service-layout">
+          <!-- 左侧边栏：业务线与分类 -->
+          <scroll-view class="sidebar" scroll-y>
+            <view class="sidebar-item {{ activeCategory === item._id ? 'active' : '' }}" 
+                  wx:for="{{categories}}" wx:key="_id" 
+                  bindtap="onCategoryClick" data-id="{{item._id}}">
+              {{item.name}}
+            </view>
+          </scroll-view>
+          <!-- 右侧内容：服务列表 -->
+          <scroll-view class="service-content" scroll-y>
+            <view class="service-list">
+              <view class="service-card" wx:for="{{services}}" wx:key="_id" bindtap="goServiceDetail" data-id="{{item._id}}">
+                <view class="service-img-box">
+                  <image src="{{item.image || 'https://via.placeholder.com/160/FFF0F5/FFB3C6?text=Nail'}}" mode="aspectFill" class="service-img" />
+                </view>
+                <view class="service-info">
+                  <view class="service-name">{{item.name}}</view>
+                  <view class="service-desc">{{item.desc || item.name}}</view>
+                  <view class="service-meta">
+                    <van-icon name="clock-o" /> {{item.duration || 60}}分钟
+                  </view>
+                  <view class="service-bottom">
+                    <view class="service-price">
+                      <text class="price-current">¥{{item.price}}</text>
+                    </view>
+                    <view class="service-btn">预定</view>
+                  </view>
+                </view>
+              </view>
+              <view wx:if="{{services.length === 0}}" class="empty-state">
+                <van-icon name="flower-o" size="48px" color="var(--theme-color-light)" />
+                <view class="empty-text">该分类下暂无服务</view>
+              </view>
+            </view>
+          </scroll-view>
+        </view>
+      </van-tab>
+      
+      <!-- 模式二：按技师预约 -->
+      <van-tab title="选技师" name="tech">
+        <view class="tech-list">
+          <view class="tech-card" wx:for="{{techs}}" wx:key="_id" bindtap="goTechDetail" data-id="{{item._id}}">
+            <image src="{{item.avatar || 'https://via.placeholder.com/160/FFF0F5/FFB3C6?text=Tech'}}" mode="aspectFill" class="tech-img" />
+            <view class="tech-info">
+              <view class="tech-name">{{item.name}} | {{item.title || '资深手艺人'}}</view>
+              <view class="tech-tags">
+                <van-tag plain color="var(--theme-color)" custom-class="tech-tag">优质服务</van-tag>
+              </view>
+              <view class="tech-desc">{{item.desc || '暂无简介'}}</view>
+              <view class="tech-stats">
+                <text>好评率 99.8%</text>
+                <text>服务 1000+单</text>
+              </view>
+            </view>
+            <view class="tech-action">
+              <view class="service-btn">约TA</view>
+            </view>
+          </view>
+        </view>
+      </van-tab>
+    </van-tabs>
+  </view>
+</view>

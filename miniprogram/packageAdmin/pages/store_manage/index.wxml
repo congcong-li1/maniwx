@@ -1,0 +1,29 @@
+<view class="container">
+
+  <!-- 搜索与添加 -->
+  <view class="header-action">
+    <view class="search-bar">
+      <van-icon name="search" color="#999" />
+      <input placeholder="搜索门店名称" class="search-input" value="{{keyword}}" bindinput="onSearchChange" />
+    </view>
+    <van-button type="primary" size="small" color="#1f1f1f" bindtap="addStore">新增门店</van-button>
+  </view>
+
+  <!-- 门店列表 -->
+  <scroll-view scroll-y class="list-container">
+    <view class="list-item" wx:for="{{stores}}" wx:key="_id">
+      <image src="{{item.image || 'https://via.placeholder.com/120/1f1f1f/D4AF37?text=Store'}}" class="item-img" mode="aspectFill" />
+      <view class="item-info">
+        <view class="item-name">
+          {{item.name}}
+          <view class="status-tag {{item.isOpen ? 'active' : ''}}">{{item.status}}</view>
+        </view>
+        <view class="item-desc"><van-icon name="clock-o" /> {{item.openTime || '未设置'}}</view>
+        <view class="item-desc"><van-icon name="location-o" /> {{item.address || '未设置'}}</view>
+      </view>
+      <view class="item-actions">
+        <van-icon name="edit" size="20px" color="#666" bindtap="editStore" data-id="{{item._id}}" />
+      </view>
+    </view>
+  </scroll-view>
+</view>

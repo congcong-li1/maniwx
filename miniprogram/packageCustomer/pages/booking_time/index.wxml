@@ -1,0 +1,65 @@
+<view class="container">
+  <!-- 已选服务摘要 -->
+  <view class="summary-card" wx:if="{{service}}">
+    <image src="{{service.image}}" mode="aspectFill" class="summary-img" />
+    <view class="summary-info">
+      <view class="summary-name">{{service.name}}</view>
+      <view class="summary-meta">
+        <text class="price">¥{{service.price}}</text>
+        <text class="duration"><van-icon name="clock-o" /> {{service.duration}}分钟</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技师选择 -->
+  <view class="section">
+    <view class="section-title">选择技师</view>
+    <scroll-view class="tech-scroll" scroll-x>
+      <view class="tech-list">
+        <view class="tech-item {{selectedTech === item._id ? 'active' : ''}}" 
+              wx:for="{{techs}}" wx:key="_id" bindtap="onSelectTech" data-id="{{item._id}}">
+          <image src="{{item.avatar || 'https://via.placeholder.com/100/FFF0F5/FFB3C6?text=Tech'}}" class="tech-avatar" mode="aspectFill" />
+          <view class="tech-name">{{item.name}}</view>
+          <view class="tech-tag" wx:if="{{index === 0}}">推荐</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="section">
+    <view class="section-title">选择日期</view>
+    <scroll-view class="date-scroll" scroll-x>
+      <view class="date-list">
+        <view class="date-item {{selectedDate === item.fullDate ? 'active' : ''}}" 
+              wx:for="{{dates}}" wx:key="fullDate" bindtap="onSelectDate" data-date="{{item.fullDate}}">
+          <view class="date-week">{{item.week}}</view>
+          <view class="date-day">{{item.day}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 时间段选择 -->
+  <view class="section">
+    <view class="section-title">选择时间</view>
+    <view class="time-grid">
+      <view class="time-item {{selectedTime === item.time ? 'active' : ''}} {{item.disabled ? 'disabled' : ''}}" 
+            wx:for="{{timeSlots}}" wx:key="time" 
+            bindtap="onSelectTime" data-item="{{item}}">
+        {{item.time}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部确认 -->
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <text class="total-label">定金：</text>
+      <text class="total-price">¥{{deposit}}</text>
+    </view>
+    <view class="bar-right">
+      <view class="confirm-btn {{canSubmit ? '' : 'disabled'}}" bindtap="onSubmit">确认预约</view>
+    </view>
+  </view>
+</view>

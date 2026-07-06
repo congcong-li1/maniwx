@@ -1,0 +1,31 @@
+/* 引入 vant weapp 全局样式变量 */
+page {
+  /* 定义主题颜色: 轻奢、蜜桃粉/玫瑰金 */
+  --theme-color: #F78FA7;
+  --theme-color-light: #FFB3C6;
+  --theme-color-dark: #D86B85;
+  
+  /* 背景与文本 */
+  --background-color: #FAFAFA;
+  --background-color-light: #FFF0F5;
+  --text-color: #333333;
+  --text-color-secondary: #999999;
+  --text-color-muted: #CCCCCC;
+
+  /* 卡片与边框 */
+  --card-bg: #FFFFFF;
+  --card-radius: 24rpx;
+  --card-shadow: 0 8rpx 24rpx rgba(247, 143, 167, 0.15);
+  --border-color: #EEEEEE;
+
+  background-color: var(--background-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei',
+    sans-serif;
+  color: var(--text-color);
+}
+
+.container {
+  min-height: 100vh;
+  box-sizing: border-box;
+}

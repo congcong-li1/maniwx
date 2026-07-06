@@ -1,0 +1,155 @@
+page {
+  background-color: var(--background-color);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+.tabs {
+  display: flex;
+  background: var(--card-bg);
+  height: 88rpx;
+  align-items: center;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.02);
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--text-color-secondary);
+  position: relative;
+  height: 88rpx;
+  line-height: 88rpx;
+}
+.tab-item.active {
+  color: var(--theme-color);
+  font-weight: bold;
+}
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  background: var(--theme-color);
+  border-radius: 6rpx;
+}
+
+.order-list {
+  flex: 1;
+  padding: 20rpx 30rpx;
+  box-sizing: border-box;
+}
+
+.order-card {
+  background: var(--card-bg);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+}
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1px solid var(--border-color);
+}
+.shop-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.order-status {
+  font-size: 26rpx;
+}
+.status-unpaid { color: #f5222d; }
+.status-pending { color: var(--theme-color); }
+.status-done { color: #999; }
+
+.order-goods {
+  display: flex;
+  margin-bottom: 24rpx;
+}
+.goods-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #eee;
+  margin-right: 20rpx;
+}
+.goods-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.goods-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 10rpx;
+}
+.goods-sku {
+  font-size: 24rpx;
+  color: var(--text-color-secondary);
+  background: var(--background-color-light);
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  align-self: flex-start;
+  margin-bottom: auto;
+}
+.goods-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.goods-price {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text-color);
+}
+.goods-count {
+  font-size: 24rpx;
+  color: var(--text-color-secondary);
+}
+
+.order-total {
+  text-align: right;
+  font-size: 24rpx;
+  color: var(--text-color-secondary);
+  margin-bottom: 24rpx;
+}
+.total-price {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+}
+.btn {
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+}
+.btn.outline {
+  border: 1px solid #ccc;
+  color: #666;
+}
+.btn.primary {
+  background: var(--theme-color);
+  color: #fff;
+}

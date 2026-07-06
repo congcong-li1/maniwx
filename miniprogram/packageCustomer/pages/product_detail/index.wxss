@@ -1,0 +1,145 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 120rpx;
+}
+
+
+
+
+
+.banner-swiper {
+  width: 100%;
+  height: 750rpx;
+}
+.banner-img {
+  width: 100%;
+  height: 100%;
+}
+
+.info-section {
+  background: var(--card-bg);
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+.price-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+.price-symbol {
+  font-size: 28rpx;
+  color: var(--theme-color);
+  font-weight: bold;
+}
+.price-val {
+  font-size: 48rpx;
+  color: var(--theme-color);
+  font-weight: bold;
+  margin-right: 16rpx;
+}
+.original-price {
+  font-size: 24rpx;
+  color: #999;
+  text-decoration: line-through;
+}
+.product-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 12rpx;
+}
+.product-desc {
+  font-size: 26rpx;
+  color: var(--text-color-secondary);
+}
+
+.sku-section {
+  margin-bottom: 20rpx;
+}
+
+.detail-section {
+  background: var(--card-bg);
+  padding-bottom: 40rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  padding: 30rpx;
+  text-align: center;
+}
+.detail-img {
+  width: 100%;
+  display: block;
+}
+
+/* SKU Popup */
+.sku-popup {
+  padding: 30rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+.sku-header {
+  display: flex;
+  margin-bottom: 40rpx;
+}
+.sku-img {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 12rpx;
+  background: #eee;
+  margin-right: 24rpx;
+  margin-top: -60rpx;
+  border: 4rpx solid #fff;
+}
+.sku-header-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.sku-price {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--theme-color);
+  margin-bottom: 8rpx;
+}
+.sku-stock, .sku-selected {
+  font-size: 24rpx;
+  color: var(--text-color-secondary);
+  margin-bottom: 4rpx;
+}
+
+.sku-body {
+  margin-bottom: 60rpx;
+}
+.attr-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+.attr-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+.attr-val {
+  padding: 10rpx 30rpx;
+  background: #f5f5f5;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  border: 2rpx solid transparent;
+}
+.attr-val.active {
+  background: #fff0f5;
+  color: var(--theme-color);
+  border-color: var(--theme-color);
+}
+.sku-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40rpx;
+}
+.count-name {
+  font-size: 28rpx;
+  font-weight: bold;
+}

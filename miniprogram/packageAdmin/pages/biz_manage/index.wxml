@@ -1,0 +1,21 @@
+<view class="container">
+
+  <view class="header-action">
+    <view class="tip">拖拽可调整业务线在前端的展示顺序</view>
+    <van-button type="primary" size="small" color="#1f1f1f" bindtap="addBiz">新增业务线</van-button>
+  </view>
+
+  <view class="biz-list">
+    <view class="biz-item" wx:for="{{bizLines}}" wx:key="_id">
+      <van-icon name="wap-nav" class="drag-icon" />
+      <image src="{{item.icon}}" class="biz-icon" />
+      <view class="biz-info" bindtap="editBiz" data-id="{{item._id}}">
+        <view class="biz-name">{{item.name}} <van-icon name="edit" size="14px" color="#999" style="margin-left: 10rpx;"/></view>
+        <view class="biz-desc">{{item.desc}}</view>
+      </view>
+      <view class="biz-switch">
+        <van-switch checked="{{item.isActive}}" size="24px" active-color="#1f1f1f" bind:change="onSwitchChange" data-id="{{item._id}}" />
+      </view>
+    </view>
+  </view>
+</view>

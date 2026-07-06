@@ -1,0 +1,113 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 40rpx;
+}
+
+.admin-header {
+
+  background: #1f1f1f;
+  padding: 60rpx 40rpx 80rpx;
+  color: #fff;
+}
+.brand-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  background: linear-gradient(90deg, #FFE4A0, #D4AF37);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.brand-subtitle {
+  font-size: 26rpx;
+  opacity: 0.7;
+}
+
+.dashboard-section {
+  margin: -40rpx 30rpx 30rpx;
+  background: var(--card-bg);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  z-index: 10;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 30rpx;
+  border-left: 8rpx solid #333;
+  padding-left: 16rpx;
+}
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30rpx 20rpx;
+}
+.dash-item {
+  background: var(--background-color-light);
+  padding: 24rpx;
+  border-radius: 12rpx;
+}
+.dash-val {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 8rpx;
+}
+.dash-label {
+  font-size: 24rpx;
+  color: var(--text-color-secondary);
+}
+
+.rank-section {
+  margin: 0 30rpx 30rpx;
+  background: var(--card-bg);
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.rank-item:last-child {
+  border-bottom: none;
+}
+.rank-num {
+  width: 40rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #999;
+  font-style: italic;
+}
+.rank-num.top3 {
+  color: #D4AF37;
+}
+.rank-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--text-color);
+}
+.rank-val {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--theme-color);
+}
+
+.admin-modules {
+  margin: 0 30rpx;
+  background: var(--card-bg);
+  border-radius: 16rpx;
+  padding: 30rpx 0;
+  overflow: hidden;
+}
+.admin-modules .section-title {
+  margin-left: 30rpx;
+}

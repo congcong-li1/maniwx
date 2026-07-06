@@ -1,0 +1,60 @@
+<view class="container">
+  <!-- 选项卡区 -->
+  <view class="tabs-container">
+    <van-tabs active="{{activeTab}}" bind:change="onTabChange" color="var(--theme-color)" line-width="30" border="{{false}}">
+      <van-tab title="笔记" name="notes"></van-tab>
+      <van-tab title="收藏" name="fav"></van-tab>
+      <van-tab title="赞过" name="liked"></van-tab>
+    </van-tabs>
+  </view>
+
+  <view class="content">
+    <view class="waterfall-container" wx:if="{{leftList.length > 0 || rightList.length > 0}}">
+      <!-- 左列 -->
+      <view class="waterfall-column">
+        <view class="post-card" wx:for="{{leftList}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+          <image src="{{item.image}}" mode="widthFix" class="post-image" />
+          <view class="post-content">
+            <view class="post-title">{{item.title}}</view>
+            <view class="post-footer">
+              <view class="post-status {{item.status === '审核中' ? 'pending' : 'published'}}">
+                {{item.status}}
+              </view>
+              <view class="post-likes">
+                <van-icon name="like-o" />
+                <text>{{item.likes}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <!-- 右列 -->
+      <view class="waterfall-column">
+        <view class="post-card" wx:for="{{rightList}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+          <image src="{{item.image}}" mode="widthFix" class="post-image" />
+          <view class="post-content">
+            <view class="post-title">{{item.title}}</view>
+            <view class="post-footer">
+              <view class="post-status {{item.status === '审核中' ? 'pending' : 'published'}}">
+                {{item.status}}
+              </view>
+              <view class="post-likes">
+                <van-icon name="like-o" />
+                <text>{{item.likes}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:else class="empty-state">
+      <view class="empty-text">暂无数据</view>
+    </view>
+  </view>
+
+  <!-- 悬浮发布按钮 -->
+  <view class="fab-btn" bindtap="goPublish">
+    <van-icon name="plus" size="24px" color="#fff" />
+  </view>
+</view>

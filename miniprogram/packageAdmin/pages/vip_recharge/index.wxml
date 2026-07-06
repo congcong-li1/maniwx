@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="search-section">
+    <van-search
+      model:value="{{ keyword }}"
+      placeholder="请输入手机号或昵称搜索"
+      use-action-slot
+      bind:search="onSearch"
+    >
+      <view slot="action" bind:tap="onSearch">搜索</view>
+    </van-search>
+  </view>
+
+  <view class="user-list">
+    <block wx:if="{{users.length > 0}}">
+      <view class="user-item" wx:for="{{users}}" wx:key="_id">
+        <image class="avatar" src="{{item.avatarUrl || 'https://via.placeholder.com/120/FFF0F5/FFB3C6?text=User'}}" />
+        <view class="info-content">
+          <view class="nickname">{{item.nickname || item.name || '微信用户'}}</view>
+          <view class="phone">手机号: {{item.phone || '未绑定'}}</view>
+          <view class="balance">余额: <text class="highlight">¥{{item.balance || '0.00'}}</text></view>
+        </view>
+        <van-button 
+          type="primary" 
+          size="small" 
+          color="var(--theme-color)" 
+          round
+          bind:click="onTapRecharge"
+          data-user="{{item}}"
+          disabled="{{!item.phone}}"
+        >
+          充值
+        </van-button>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <van-empty description="暂无用户记录" />
+    </view>
+  </view>
+
+  <van-dialog
+    use-slot
+    title="为 {{targetUser.nickname || '顾客'}} 充值"
+    show="{{ showDialog }}"
+    show-cancel-button
+    bind:close="onDialogClose"
+    bind:confirm="onConfirmRecharge"
+    confirm-button-color="var(--theme-color)"
+  >
+    <view class="dialog-content">
+      <view class="dialog-tip">当前余额: ¥{{targetUser.balance || '0.00'}}</view>
+      <van-field
+        model:value="{{ amount }}"
+        type="digit"
+        label="充值金额"
+        placeholder="请输入金额 (元)"
+        border="{{ false }}"
+        input-align="right"
+      />
+    </view>
+  </van-dialog>
+</view>

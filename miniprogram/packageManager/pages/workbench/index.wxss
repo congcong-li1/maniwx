@@ -1,0 +1,134 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 40rpx;
+}
+
+.manager-header {
+
+  background: var(--theme-color);
+  padding: 40rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+.store-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+.manager-name {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+.switch-store {
+  border: 1px solid rgba(255,255,255,0.6);
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+}
+
+.data-board {
+  background: var(--card-bg);
+  margin: -30rpx 30rpx 30rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  z-index: 10;
+}
+.board-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 30rpx;
+}
+.board-grid {
+  display: flex;
+  justify-content: space-between;
+}
+.data-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+.data-num {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 10rpx;
+}
+.data-num.highlight {
+  color: var(--theme-color);
+}
+.data-label {
+  font-size: 24rpx;
+  color: var(--text-color-secondary);
+}
+
+.menu-section {
+  margin-bottom: 30rpx;
+}
+.van-cell-group__inset {
+  margin: 0 30rpx !important;
+}
+
+.status-section {
+  background: var(--card-bg);
+  margin: 0 30rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 24rpx;
+}
+.tech-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.tech-card {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: var(--background-color-light);
+  border-radius: 12rpx;
+}
+.tech-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: #eee;
+}
+.tech-info {
+  flex: 1;
+}
+.tech-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 8rpx;
+}
+.tech-status {
+  font-size: 22rpx;
+  display: inline-block;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+}
+.tech-status.free {
+  background: #e6f7ff;
+  color: #1890ff;
+}
+.tech-status.busy {
+  background: #fff1f0;
+  color: #f5222d;
+}
+.tech-time {
+  font-size: 22rpx;
+  color: var(--text-color-muted);
+}

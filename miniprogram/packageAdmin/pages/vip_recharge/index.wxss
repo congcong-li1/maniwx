@@ -1,0 +1,64 @@
+page {
+  background-color: #f7f8fa;
+}
+.container {
+  padding-bottom: 40rpx;
+}
+.search-section {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+.user-list {
+  padding: 20rpx;
+}
+.user-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  background-color: #f0f0f0;
+}
+.info-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.nickname {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+.phone {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 4rpx;
+}
+.balance {
+  font-size: 24rpx;
+  color: #666;
+}
+.highlight {
+  color: #ff2442;
+  font-weight: bold;
+}
+.dialog-content {
+  padding: 30rpx 40rpx;
+}
+.dialog-tip {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  text-align: center;
+}

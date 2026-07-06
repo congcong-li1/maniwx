@@ -1,0 +1,9 @@
+{
+  "name": "updateUserBalance",
+  "version": "1.0.0",
+  "description": "Virtual currency balance logic",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

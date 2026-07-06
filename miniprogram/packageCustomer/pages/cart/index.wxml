@@ -1,0 +1,46 @@
+<view class="container">
+
+  <view class="content">
+    <view class="cart-list" wx:if="{{cartItems.length > 0}}">
+      <view class="cart-item" wx:for="{{cartItems}}" wx:key="_id">
+        <!-- 单选框 -->
+        <view class="checkbox" bindtap="toggleSelect" data-id="{{item._id}}">
+          <van-icon name="checked" color="var(--theme-color)" size="20px" wx:if="{{item.selected}}" />
+          <van-icon name="circle" color="#ccc" size="20px" wx:else />
+        </view>
+        <!-- 商品信息 -->
+        <image src="{{item.image}}" class="item-img" mode="aspectFill" />
+        <view class="item-info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-price">¥{{item.price}}</view>
+        </view>
+        <!-- 数量加减 -->
+        <view class="stepper">
+          <view class="step-btn" bindtap="onChangeCount" data-id="{{item._id}}" data-type="minus">-</view>
+          <view class="step-input">{{item.count}}</view>
+          <view class="step-btn" bindtap="onChangeCount" data-id="{{item._id}}" data-type="plus">+</view>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:else class="empty-state">
+      <van-icon name="shopping-cart-o" size="48px" color="var(--text-color-muted)" />
+      <view class="empty-text">购物车是空的，快去逛逛吧~</view>
+      <view class="go-mall-btn" bindtap="goMall">去逛逛</view>
+    </view>
+  </view>
+
+  <!-- 底部结算栏 -->
+  <view class="bottom-bar" wx:if="{{cartItems.length > 0}}">
+    <view class="check-all" bindtap="toggleSelectAll">
+      <van-icon name="checked" color="var(--theme-color)" size="20px" wx:if="{{isAllSelected}}" />
+      <van-icon name="circle" color="#ccc" size="20px" wx:else />
+      <text>全选</text>
+    </view>
+    <view class="total-box">
+      <text class="total-label">合计：</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+    <view class="checkout-btn {{totalCount === 0 ? 'disabled' : ''}}" bindtap="checkout">结算({{totalCount}})</view>
+  </view>
+</view>

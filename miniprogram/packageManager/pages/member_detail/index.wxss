@@ -1,0 +1,98 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 50rpx;
+}
+
+
+
+
+
+.profile-header {
+  
+  background: #fff;
+  padding: 40rpx 30rpx;
+  display: flex;
+  align-items: center;
+}
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 30rpx;
+}
+.name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+.name {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-right: 16rpx;
+}
+.phone, .reg-date {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 6rpx;
+}
+
+.asset-cards {
+  display: flex;
+  padding: 30rpx;
+  gap: 20rpx;
+}
+.asset-box {
+  flex: 1;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03);
+  position: relative;
+}
+.asset-title {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+.asset-val {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1f1f1f;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  padding: 20rpx 30rpx;
+}
+
+.history-list {
+  background: #fff;
+  padding: 0 30rpx;
+}
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1px solid #eee;
+}
+.h-type {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+.h-time {
+  font-size: 24rpx;
+  color: #999;
+}
+.h-right.plus {
+  color: #ff4d4f;
+  font-weight: bold;
+}
+.h-right.minus {
+  color: #52c41a;
+  font-weight: bold;
+}

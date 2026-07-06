@@ -1,0 +1,10 @@
+<view class="container">
+  <van-cell-group inset custom-class="group">
+    <van-cell title="订单通知" label="预约状态、订单支付等通知">
+      <van-switch checked="{{ orderNotify }}" size="24px" bind:change="onChangeOrder" color="var(--theme-color)" />
+    </van-cell>
+    <van-cell title="营销通知" label="优惠券、活动等通知">
+      <van-switch checked="{{ marketNotify }}" size="24px" bind:change="onChangeMarket" color="var(--theme-color)" />
+    </van-cell>
+  </van-cell-group>
+</view>

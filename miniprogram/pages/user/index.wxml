@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- 用户信息与会员卡头部 -->
+  <view class="header-section">
+    <view class="user-info" bindtap="goLogin" wx:if="{{!isLogin}}">
+      <image class="avatar" src="https://via.placeholder.com/120/EEEEEE/999999?text=Login" />
+      <view class="login-text">点击登录/注册</view>
+    </view>
+    
+    <view class="user-info" wx:else>
+      <image class="avatar" src="{{userInfo.avatarUrl || 'https://via.placeholder.com/120/FFF0F5/FFB3C6?text=User'}}" />
+      <view class="info-content">
+        <view class="nickname">{{userInfo.nickName || '美业VIP'}}</view>
+        <view class="vip-badge">
+          <van-icon name="gem" color="#FFE4A0" />
+          <text>{{userInfo.vipLevel || '银卡会员'}}</text>
+        </view>
+      </view>
+      <van-icon name="setting-o" class="setting-icon" size="24px" bindtap="goSettings" />
+    </view>
+
+    <!-- 黑金会员卡片 -->
+    <view class="vip-card">
+      <view class="card-top">
+        <view class="card-title">
+          <van-icon name="vip-crown-o" size="20px" /> 黑金卡特权
+        </view>
+      </view>
+      <view class="card-bottom">
+        <view class="asset-item">
+          <view class="asset-val">{{userInfo.balance || '0.00'}}</view>
+          <view class="asset-label">余额</view>
+        </view>
+        <view class="asset-item">
+          <view class="asset-val">{{userInfo.coupons || '0'}}</view>
+          <view class="asset-label">优惠券</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的订单 -->
+  <view class="order-section">
+    <van-cell title="我的预约/订单" is-link value="全部" bindtap="goOrderList" data-type="all" />
+    <view class="order-grid">
+      <view class="grid-item" bindtap="goOrderList" data-type="pending">
+        <van-icon name="calendar-o" size="28px" badge="{{orderCount.pending || ''}}" />
+        <text>待服务</text>
+      </view>
+      <view class="grid-item" bindtap="goOrderList" data-type="unpaid">
+        <van-icon name="balance-pay" size="28px" badge="{{orderCount.unpaid || ''}}" />
+        <text>待付款</text>
+      </view>
+      <view class="grid-item" bindtap="goOrderList" data-type="comment">
+        <van-icon name="edit" size="28px" />
+        <text>待评价</text>
+      </view>
+      <view class="grid-item" bindtap="goOrderList" data-type="refund">
+        <van-icon name="cash-back-record" size="28px" />
+        <text>退款/售后</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 常用功能区 -->
+  <view class="menu-section">
+    <van-cell-group inset>
+      <van-cell title="我的尺码档案" icon="label-o" is-link url="/packageCustomer/pages/size_helper/index" />
+      <van-cell title="我的秀场" icon="photo-o" is-link url="/packageCustomer/pages/my_posts/index" />
+      <van-cell title="联系客服" icon="service-o" is-link />
+      <van-cell wx:if="{{isLogin}}" title="退出登录" icon="close" is-link bind:click="onLogout" />
+    </van-cell-group>
+  </view>
+
+  <!-- 管理端入口 (仅管理员或员工可见) -->
+  <view class="admin-entry" wx:if="{{role === 'admin' || role === 'staff' || role === 'manager'}}">
+    <van-button type="primary" block color="var(--theme-color)" bindtap="switchRole">
+      切换至 {{roleName}}工作台
+    </van-button>
+  </view>
+</view>

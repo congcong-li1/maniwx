@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="tech-header">
+    <image class="tech-avatar" src="https://via.placeholder.com/200/FFF0F5/FFB3C6?text=Amy" />
+    <view class="tech-info">
+      <view class="tech-name">Amy <van-tag type="danger">高级美甲师</van-tag></view>
+      <view class="tech-desc">从业 5 年 · 擅长日式极简、法式美甲</view>
+    </view>
+  </view>
+
+  <view class="tech-stats">
+    <view class="stat-item">
+      <view class="val">4.9</view>
+      <view class="label">综合评分</view>
+    </view>
+    <view class="stat-item">
+      <view class="val">1,284</view>
+      <view class="label">服务人次</view>
+    </view>
+    <view class="stat-item">
+      <view class="val">99%</view>
+      <view class="label">好评率</view>
+    </view>
+  </view>
+
+  <van-tabs active="0" color="#FF69B4">
+    <van-tab title="可约项目">
+      <view class="service-list">
+        <view class="service-item">
+          <image class="service-img" src="https://via.placeholder.com/160/FFF0F5/FFB3C6?text=S1" />
+          <view class="service-detail">
+            <view class="s-name">法式婴儿白修甲+单色涂抹</view>
+            <view class="s-price">¥138</view>
+            <van-button size="mini" type="primary" color="#FF69B4" bindtap="goBook">预约TA</van-button>
+          </view>
+        </view>
+      </view>
+    </van-tab>
+    <van-tab title="用户评价">
+      <view class="review-list">
+        <view class="review-item">
+          <view class="r-user">匿名用户 <van-rate value="5" size="12" readonly color="#FFD21E" /></view>
+          <view class="r-content">Amy小姐姐手艺超级棒！极简法式做得很细致，一点都没有起翘。</view>
+          <view class="r-time">2026-06-25</view>
+        </view>
+      </view>
+    </van-tab>
+  </van-tabs>
+
+  <view class="bottom-action">
+    <van-button type="primary" block color="#FF69B4" bindtap="goBook">立即预约</van-button>
+  </view>
+</view>

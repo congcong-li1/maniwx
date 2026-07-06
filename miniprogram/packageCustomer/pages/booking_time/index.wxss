@@ -1,0 +1,205 @@
+page {
+  background: var(--background-color);
+  padding-bottom: 140rpx;
+}
+
+.summary-card {
+  margin: 24rpx;
+  padding: 20rpx;
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  display: flex;
+  box-shadow: var(--card-shadow);
+}
+.summary-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  background: var(--background-color-light);
+}
+.summary-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.summary-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-color);
+}
+.summary-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.price {
+  font-size: 32rpx;
+  color: var(--theme-color);
+  font-weight: bold;
+}
+.duration {
+  font-size: 24rpx;
+  color: var(--text-color-secondary);
+}
+
+.section {
+  background: var(--card-bg);
+  margin-top: 24rpx;
+  padding: 30rpx 0;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 24rpx;
+  padding: 0 30rpx;
+}
+
+/* 技师横向滚动 */
+.tech-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+.tech-list {
+  display: inline-flex;
+  padding: 0 30rpx;
+  gap: 24rpx;
+}
+.tech-item {
+  width: 140rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 10rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+}
+.tech-item.active {
+  background: var(--theme-color-light);
+  border: 2rpx solid var(--theme-color);
+}
+.tech-avatar {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+  margin-bottom: 10rpx;
+  background: #eee;
+}
+.tech-name {
+  font-size: 24rpx;
+  color: var(--text-color);
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tech-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--theme-color);
+  color: #fff;
+  font-size: 18rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 10rpx;
+}
+
+/* 日期横向滚动 */
+.date-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+.date-list {
+  display: inline-flex;
+  padding: 0 30rpx;
+  gap: 20rpx;
+}
+.date-item {
+  width: 100rpx;
+  height: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-color-light);
+  border-radius: 16rpx;
+  color: var(--text-color);
+}
+.date-item.active {
+  background: var(--theme-color);
+  color: #fff;
+}
+.date-week {
+  font-size: 24rpx;
+  margin-bottom: 8rpx;
+}
+.date-day {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 时间段网格 */
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+  padding: 0 30rpx;
+}
+.time-item {
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-color-light);
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: var(--text-color);
+}
+.time-item.active {
+  background: var(--theme-color);
+  color: #fff;
+}
+.time-item.disabled {
+  background: #f5f5f5;
+  color: #ccc;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110rpx;
+  background: var(--card-bg);
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 999;
+}
+.total-label {
+  font-size: 26rpx;
+  color: var(--text-color);
+}
+.total-price {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--theme-color);
+}
+.confirm-btn {
+  background: var(--theme-color);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: bold;
+  padding: 20rpx 60rpx;
+  border-radius: 40rpx;
+}
+.confirm-btn.disabled {
+  background: #ccc;
+}

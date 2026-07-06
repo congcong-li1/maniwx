@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="form-container" style="margin-top: 20rpx;">
+    <van-cell-group inset>
+      <van-field label="活动名称" placeholder="请输入拼团活动名称" />
+      <van-cell title="选择服务项目" is-link value="请选择" />
+      <van-field label="拼团价" placeholder="请输入拼团价 (元)" type="digit" />
+      <van-field label="成团人数" placeholder="如: 2" type="number" />
+      <van-field label="活动有效期" placeholder="请选择开始和结束时间" is-link readonly />
+    </van-cell-group>
+  </view>
+  <view style="padding: 40rpx;">
+    <van-button type="primary" block color="#1f1f1f">发布拼团活动</van-button>
+  </view>
+</view>

@@ -1,0 +1,50 @@
+<view class="container">
+
+  <view class="form-container">
+    <view class="section-title">基础配置</view>
+    <van-cell-group inset>
+      <van-field label="项目名称" placeholder="请输入项目名称" value="{{serviceName}}" bind:change="onNameChange" />
+      <van-cell title="归属业务线" is-link value="{{bizName || '请选择'}}" bindtap="chooseBiz" />
+      <van-field label="服务时长" placeholder="预计耗时(分钟)" type="number" value="{{duration}}" bind:change="onDurationChange" />
+      <van-cell title="是否设为热门推荐" label="开启后将在C端首页直接展示">
+        <van-switch checked="{{isPopular}}" bind:change="onPopularChange" size="24px" slot="right-icon" />
+      </van-cell>
+      <van-cell title="项目主图" is-link bind:click="uploadImage">
+        <view slot="right-icon" class="img-slot">
+          <image src="{{serviceImage}}" class="upload-img" mode="aspectFill" wx:if="{{serviceImage}}" />
+          <van-icon name="photograph" size="24px" color="#999" wx:else />
+        </view>
+      </van-cell>
+      <van-cell title="服务标签" is-link value="{{tags.length ? tags.length + '个标签' : '孕妇可用/防敏等'}}" bindtap="chooseTags" />
+    </van-cell-group>
+
+    <view class="section-title">价格与财务规则</view>
+    <van-cell-group inset>
+      <van-field label="原价(元)" placeholder="0.00" type="digit" value="{{price}}" bind:change="onPriceChange" />
+      <van-field label="VIP价(元)" placeholder="0.00" type="digit" value="{{vipPrice}}" bind:change="onVipPriceChange" />
+      
+      <!-- 定金模块 -->
+      <van-cell title="开启预约金" center>
+        <van-switch slot="right-icon" checked="{{needDeposit}}" size="24px" active-color="#1f1f1f" bind:change="onDepositSwitch" />
+      </van-cell>
+      <van-field wx:if="{{needDeposit}}" label="定金金额" placeholder="输入需预付的金额" type="digit" value="{{depositAmount}}" bind:change="onDepositAmountChange" />
+      
+      <!-- 提成模块 -->
+      <van-cell title="技师提成方式" is-link value="{{commissionType === 'fixed' ? '固定金额' : '按比例'}}" bindtap="chooseCommission" />
+      <van-field label="提成额/比例" placeholder="{{commissionType === 'fixed' ? '如: 20元' : '如: 15%'}}" type="digit" value="{{commissionValue}}" bind:change="onCommissionChange" />
+    </van-cell-group>
+
+    <view class="section-title">图文与状态</view>
+    <van-cell-group inset>
+      <van-field label="服务详情" placeholder="描述该服务的流程、使用产品、注意事项等..." type="textarea" autosize="{{ {maxHeight: 150, minHeight: 80} }}" value="{{desc}}" bind:change="onDescChange" />
+      <van-cell title="是否上架" center>
+        <van-switch slot="right-icon" checked="{{isOnline}}" size="24px" active-color="#1890ff" bind:change="onStatusChange" />
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <view class="bottom-action">
+    <van-button type="primary" block color="#1f1f1f" bindtap="saveService">保存项目配置</van-button>
+    <van-button type="default" block custom-class="del-btn" bindtap="deleteService" wx:if="{{isEdit}}">删除该项目</van-button>
+  </view>
+</view>

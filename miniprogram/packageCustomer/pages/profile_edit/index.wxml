@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="avatar-section" bindtap="onChangeAvatar">
+    <image class="avatar" src="{{userInfo.avatarUrl || 'https://via.placeholder.com/160/FFF0F5/FFB3C6?text=User'}}" mode="aspectFill" />
+    <view class="edit-hint">点击更换头像</view>
+  </view>
+
+  <van-cell-group inset custom-class="form-group">
+    <van-field
+      label="昵称"
+      value="{{ userInfo.nickName }}"
+      placeholder="请输入昵称"
+      border="{{ false }}"
+      input-align="right"
+      bind:change="onNameChange"
+    />
+    
+    <van-cell title="性别" is-link value="{{ genderStr }}" bindtap="showGenderPicker" />
+    <van-cell title="生日" is-link value="{{ birthdayStr }}" bindtap="showDatePicker" />
+  </van-cell-group>
+
+  <view class="save-btn-wrapper">
+    <van-button type="primary" block color="var(--theme-color)" custom-class="save-btn" bindtap="saveProfile">保存修改</van-button>
+  </view>
+
+  <!-- 性别选择弹窗 -->
+  <van-popup show="{{ showGender }}" position="bottom" bind:close="closeGenderPicker">
+    <van-picker
+      show-toolbar
+      title="选择性别"
+      columns="{{ genderColumns }}"
+      bind:cancel="closeGenderPicker"
+      bind:confirm="onGenderConfirm"
+      default-index="{{ userInfo.gender || 0 }}"
+    />
+  </van-popup>
+
+  <!-- 生日选择弹窗 -->
+  <van-popup show="{{ showDate }}" position="bottom" bind:close="closeDatePicker">
+    <van-datetime-picker
+      type="date"
+      value="{{ currentDate }}"
+      min-date="{{ minDate }}"
+      max-date="{{ maxDate }}"
+      bind:cancel="closeDatePicker"
+      bind:confirm="onDateConfirm"
+    />
+  </van-popup>
+</view>

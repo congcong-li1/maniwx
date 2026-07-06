@@ -1,0 +1,85 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 40rpx;
+}
+
+
+
+
+
+.finance-header {
+  
+  background: #1f1f1f;
+  padding: 60rpx 40rpx 80rpx;
+  color: #fff;
+  text-align: center;
+}
+.header-title {
+  font-size: 28rpx;
+  color: #ccc;
+  margin-bottom: 20rpx;
+}
+.header-amount {
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #D4AF37;
+  margin-bottom: 20rpx;
+}
+.header-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+.up {
+  color: #ff4d4f;
+}
+
+.section {
+  margin: -40rpx 30rpx 30rpx;
+  background: var(--card-bg);
+  border-radius: 16rpx;
+  padding: 30rpx 0;
+  position: relative;
+  z-index: 10;
+}
+.section ~ .section {
+  margin-top: 0;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 30rpx;
+  border-left: 8rpx solid #333;
+  padding-left: 16rpx;
+  margin-left: 30rpx;
+}
+.chart-box {
+  padding: 0 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200rpx;
+}
+.legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.legend-item {
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+}
+.dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+.c1 { background: #D4AF37; }
+.c2 { background: #1890ff; }
+.c3 { background: #52c41a; }
+
+.red-text {
+  color: #f5222d !important;
+}

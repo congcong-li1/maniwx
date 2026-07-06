@@ -1,0 +1,128 @@
+page {
+  background-color: var(--background-color);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88rpx;
+  padding-top: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  z-index: 100;
+}
+.nav-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.content {
+  margin-top: 168rpx;
+  flex: 1;
+}
+
+/* 瀑布流布局 */
+.waterfall-container {
+  display: flex;
+  padding: 20rpx;
+  gap: 20rpx;
+  align-items: flex-start;
+}
+.waterfall-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.post-card {
+  background: var(--card-bg);
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03);
+}
+.post-image {
+  width: 100%;
+  display: block;
+}
+.post-content {
+  padding: 16rpx;
+}
+.post-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 12rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.post-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.post-author {
+  display: flex;
+  align-items: center;
+}
+.author-avatar {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  background: #eee;
+}
+.author-name {
+  font-size: 22rpx;
+  color: var(--text-color-secondary);
+  max-width: 140rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.post-likes {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: var(--text-color-secondary);
+  gap: 6rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+.empty-text {
+  font-size: 26rpx;
+  color: var(--text-color-secondary);
+  margin-top: 20rpx;
+}
+
+/* 悬浮发布按钮 */
+.fab-btn {
+  position: fixed;
+  bottom: 60rpx;
+  right: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: var(--theme-color);
+  box-shadow: 0 8rpx 20rpx rgba(247,143,167,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}

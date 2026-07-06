@@ -1,0 +1,9 @@
+{
+  "name": "init_database",
+  "version": "1.0.0",
+  "description": "Initialize Database Collections and Mock Data",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

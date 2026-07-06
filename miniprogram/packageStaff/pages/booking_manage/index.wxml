@@ -1,0 +1,58 @@
+<view class="container">
+
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" color="#1f1f1f" custom-class="tab-margin">
+    <van-tab title="待服务 (3)">
+      <view class="booking-list">
+        <view class="booking-card" wx:for="{{pendingBookings}}" wx:key="id">
+          <view class="card-header">
+            <text class="time">{{item.date}} {{item.time}}</text>
+            <text class="status pending">待履约</text>
+          </view>
+          <view class="card-body">
+            <view class="customer-info">
+              <image class="avatar" src="{{item.avatar}}" />
+              <view class="c-details">
+                <view class="c-name">{{item.name}} <van-icon name="phone-o" class="phone-icon" bindtap="callCustomer" data-phone="{{item.phone}}" /></view>
+                <view class="c-phone">{{item.phone}}</view>
+              </view>
+            </view>
+            <view class="service-box">
+              <view class="s-name">预约项目: <text class="highlight">{{item.serviceName}}</text></view>
+              <view class="s-room">安排房间: {{item.room}}</view>
+            </view>
+          </view>
+          <view class="card-footer">
+            <van-button size="small" type="default" plain bindtap="cancelBooking">取消预约</van-button>
+            <van-button size="small" type="primary" color="#1f1f1f" bindtap="startService" style="margin-left:20rpx;">开始服务</van-button>
+          </view>
+        </view>
+      </view>
+    </van-tab>
+    
+    <van-tab title="已服务">
+      <view class="booking-list">
+        <view class="booking-card" wx:for="{{servedBookings}}" wx:key="id">
+          <view class="card-header">
+            <text class="time">{{item.date}} {{item.time}}</text>
+            <text class="status served">已完成</text>
+          </view>
+          <view class="card-body opacity-lower">
+            <view class="customer-info">
+              <image class="avatar" src="{{item.avatar}}" />
+              <view class="c-details">
+                <view class="c-name">{{item.name}}</view>
+              </view>
+            </view>
+            <view class="service-box">
+              <view class="s-name">预约项目: {{item.serviceName}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </van-tab>
+    
+    <van-tab title="已取消">
+      <van-empty description="暂无取消记录" />
+    </van-tab>
+  </van-tabs>
+</view>

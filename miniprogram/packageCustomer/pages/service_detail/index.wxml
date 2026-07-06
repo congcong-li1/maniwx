@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 服务图片 -->
+  <view class="banner-box">
+    <image src="{{service.image}}" mode="aspectFill" class="banner-img" />
+  </view>
+
+  <!-- 服务基本信息 -->
+  <view class="info-card">
+    <view class="price-box">
+      <text class="price-current">¥{{service.price}}</text>
+      <text class="price-old" wx:if="{{service.oldPrice}}">¥{{service.oldPrice}}</text>
+    </view>
+    <view class="service-name">{{service.name}}</view>
+    <view class="service-desc">{{service.desc}}</view>
+    
+    <view class="meta-list">
+      <view class="meta-item">
+        <van-icon name="clock-o" />
+        <text>服务时长：约 {{service.duration}} 分钟</text>
+      </view>
+      <view class="meta-item">
+        <van-icon name="shop-o" />
+        <text>适用门店：所有直营店</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务详情长图或图文 -->
+  <view class="detail-section">
+    <view class="section-title">服务详情</view>
+    <view class="detail-content">
+      <text>1. 纯手工精细去死皮\n2. 建构塑型\n3. 采用进口环保甲油胶\n4. 包含7天免费修补服务</text>
+      <image src="https://via.placeholder.com/750x600/FFF0F5/FFB3C6?text=Detail" mode="widthFix" class="detail-img" />
+    </view>
+  </view>
+
+  <!-- 底部预约按钮 -->
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <view class="action-icon">
+        <van-icon name="chat-o" size="24px" />
+        <text>客服</text>
+      </view>
+      <view class="action-icon">
+        <van-icon name="star-o" size="24px" />
+        <text>收藏</text>
+      </view>
+    </view>
+    <view class="bar-right">
+      <view class="book-btn" bindtap="goBookTime">立即预约</view>
+    </view>
+  </view>
+</view>

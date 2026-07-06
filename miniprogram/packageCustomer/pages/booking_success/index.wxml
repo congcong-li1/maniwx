@@ -1,0 +1,13 @@
+<view class="container">
+
+  <view class="success-box">
+    <van-icon name="checked" color="var(--theme-color)" size="80px" />
+    <view class="success-title">订单支付成功</view>
+    <view class="success-desc">我们将尽快为您安排服务或发货，请留意消息通知</view>
+    
+    <view class="btn-group">
+      <view class="btn outline" bindtap="goOrderList">查看订单</view>
+      <view class="btn primary" bindtap="goHome">返回首页</view>
+    </view>
+  </view>
+</view>

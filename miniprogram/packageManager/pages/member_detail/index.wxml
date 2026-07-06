@@ -1,0 +1,42 @@
+<view class="container">
+
+  <view class="profile-header">
+    <image class="avatar" src="{{member.avatarUrl || 'https://via.placeholder.com/120/FFE4E1/FF69B4?text=U'}}" />
+    <view class="profile-info">
+      <view class="name-row">
+        <text class="name">{{member.nickname || '未知用户'}}</text>
+        <van-tag type="danger" wx:if="{{member.level === 'SVIP'}}">SVIP</van-tag>
+        <van-tag type="warning" wx:elif="{{member.level === 'VIP'}}">VIP</van-tag>
+        <van-tag type="primary" wx:else>普通</van-tag>
+      </view>
+      <view class="phone">手机号: {{member.phone || '未绑定'}}</view>
+      <view class="reg-date">注册时间: {{member.createTime ? member.createTime : '未知'}}</view>
+    </view>
+  </view>
+
+  <view class="asset-cards">
+    <view class="asset-box">
+      <view class="asset-title">当前余额 (元)</view>
+      <view class="asset-val">{{member.balance || '0.00'}}</view>
+      <van-button size="mini" type="primary" plain bindtap="adjustBalance">调额</van-button>
+    </view>
+  </view>
+
+  <view class="section-title">手动调账记录</view>
+  <view class="history-list">
+    <view class="history-item" wx:for="{{logs}}" wx:key="_id">
+      <view class="h-left">
+        <view class="h-type">{{item.type}}</view>
+        <view class="h-time">{{item.timeStr}}</view>
+      </view>
+      <view class="h-right {{item.amount > 0 ? 'plus' : 'minus'}}">{{item.amount > 0 ? '+' : ''}}{{item.amount}}</view>
+    </view>
+    <van-empty wx:if="{{!logs.length}}" description="暂无调账记录" />
+  </view>
+
+  <van-dialog use-slot title="{{adjustTitle}}" show="{{ showAdjust }}" show-cancel-button bind:close="onClose" bind:confirm="onConfirm">
+    <van-field label="增减值" type="number" value="{{ adjustAmount }}" placeholder="输入正负数值，如 -50 或 100" bind:change="onAmountChange" />
+    <van-field label="操作备注" type="textarea" value="{{ adjustReason }}" placeholder="请输入调账原因" bind:change="onReasonChange" />
+  </van-dialog>
+
+</view>

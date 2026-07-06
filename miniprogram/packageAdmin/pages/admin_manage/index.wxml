@@ -1,0 +1,22 @@
+<view class="container">
+
+  <view class="header-action">
+    <van-button type="primary" size="small" color="#1f1f1f" bindtap="addAdmin">新增管理员</van-button>
+  </view>
+
+  <view class="admin-list">
+    <view class="admin-card" wx:for="{{admins}}" wx:key="id">
+      <view class="info">
+        <view class="name-row">
+          <text class="name">{{item.name}}</text>
+          <van-tag type="{{item.role === '超级管理员' ? 'danger' : 'primary'}}">{{item.role}}</van-tag>
+        </view>
+        <view class="phone">{{item.phone}}</view>
+      </view>
+      <view class="action">
+        <van-switch checked="{{item.isActive}}" size="22px" active-color="#1f1f1f" bind:change="onStatusChange" data-id="{{item.id}}" />
+        <van-icon name="delete-o" size="20px" color="#ff4d4f" style="margin-left: 30rpx;" bindtap="deleteAdmin" data-id="{{item.id}}" wx:if="{{item.role !== '超级管理员'}}" />
+      </view>
+    </view>
+  </view>
+</view>

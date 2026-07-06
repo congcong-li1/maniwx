@@ -1,0 +1,31 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 180rpx;
+}
+
+
+
+
+
+.form-container {
+  
+}
+.section-title {
+  font-size: 26rpx;
+  color: #999;
+  padding: 30rpx 40rpx 10rpx;
+}
+.van-cell-group__inset {
+  margin: 0 30rpx !important;
+}
+
+.bottom-action {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 40rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+}

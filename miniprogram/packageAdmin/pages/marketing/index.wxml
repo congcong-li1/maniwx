@@ -1,0 +1,80 @@
+<view class="container">
+
+  <view class="grid-menu">
+    <view class="grid-item" bindtap="navTo" data-type="coupon">
+      <view class="icon-wrap c1"><van-icon name="coupon-o" size="32px" color="#fff" /></view>
+      <view class="grid-text">优惠券</view>
+    </view>
+
+    <view class="grid-item" bindtap="navTo" data-type="group">
+      <view class="icon-wrap c3"><van-icon name="friends-o" size="32px" color="#fff" /></view>
+      <view class="grid-text">拼团设置</view>
+    </view>
+    <view class="grid-item" bindtap="navTo" data-type="seckill">
+      <view class="icon-wrap c4"><van-icon name="clock-o" size="32px" color="#fff" /></view>
+      <view class="grid-text">秒杀活动</view>
+    </view>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="section-title">活动看板</view>
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" color="#1f1f1f">
+    <van-tab title="进行中">
+      <view class="activity-list">
+        <view class="act-card">
+          <view class="act-header">
+            <text class="act-name">新人专享50元代金券</text>
+            <text class="act-status on">发放中</text>
+          </view>
+          <view class="act-body">
+            <view class="act-data">已领: 1,204 <text class="divider">|</text> 已核销: 345</view>
+            <view class="act-time">截止: 2026-12-31</view>
+          </view>
+          <view class="act-footer">
+            <view class="btn" bindtap="stopAct">停止发放</view>
+            <view class="btn primary" bindtap="editAct">管理</view>
+          </view>
+        </view>
+
+        <view class="act-card">
+          <view class="act-header">
+            <text class="act-name">周末美甲双人拼团</text>
+            <text class="act-status on">进行中</text>
+          </view>
+          <view class="act-body">
+            <view class="act-data">成团: 45 <text class="divider">|</text> 转化额: ¥8,910</view>
+            <view class="act-time">截止: 2026-08-31</view>
+          </view>
+          <view class="act-footer">
+            <view class="btn" bindtap="stopAct">提前结束</view>
+            <view class="btn primary" bindtap="editAct">管理</view>
+          </view>
+        </view>
+      </view>
+    </van-tab>
+    <van-tab title="未开始">
+      <van-empty description="暂无待生效的活动" />
+    </van-tab>
+    <van-tab title="已结束">
+      <view class="activity-list">
+        <view class="act-card disabled">
+          <view class="act-header">
+            <text class="act-name" style="color: #999;">端午节限时秒杀</text>
+            <text class="act-status off" style="background: #f5f5f5; color: #ccc;">已结束</text>
+          </view>
+          <view class="act-body" style="opacity: 0.6;">
+            <view class="act-data">总参与: 120 <text class="divider">|</text> 转化额: ¥12,000</view>
+            <view class="act-time">截止: 2026-06-10</view>
+          </view>
+          <view class="act-footer">
+            <view class="btn primary" bindtap="editAct">查看数据</view>
+          </view>
+        </view>
+      </view>
+    </van-tab>
+  </van-tabs>
+
+  <view class="bottom-action">
+    <van-button type="primary" block color="#1f1f1f" bindtap="createAct">创建新活动</van-button>
+  </view>
+</view>

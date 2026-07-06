@@ -1,0 +1,29 @@
+<view class="container">
+
+  <view class="form-container">
+    <view class="section-title">基础配置</view>
+    <van-cell-group inset>
+      <van-field label="商品名称" placeholder="请输入商品名称" value="{{productName}}" bind:change="onNameChange" type="textarea" autosize />
+      <van-cell title="商品主图" is-link bind:click="uploadImage">
+        <view slot="right-icon" class="img-slot">
+          <image src="{{productImage}}" class="upload-img" mode="aspectFill" wx:if="{{productImage}}" />
+          <van-icon name="photograph" size="24px" color="#999" wx:else />
+        </view>
+      </van-cell>
+    </van-cell-group>
+
+    <view class="section-title">价格与库存</view>
+    <van-cell-group inset>
+      <van-field label="售价(元)" placeholder="0.00" type="digit" value="{{price}}" bind:change="onPriceChange" />
+      <van-field label="总库存" placeholder="请输入库存数量" type="number" value="{{stock}}" bind:change="onStockChange" />
+      <van-cell title="是否上架" center>
+        <van-switch slot="right-icon" checked="{{isOnline}}" size="24px" active-color="#1890ff" bind:change="onStatusChange" />
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <view class="bottom-action">
+    <van-button type="primary" block color="#1f1f1f" bindtap="saveProduct">保存商品配置</van-button>
+    <van-button type="default" block custom-class="del-btn" bindtap="deleteProduct" wx:if="{{isEdit}}">删除该商品</van-button>
+  </view>
+</view>

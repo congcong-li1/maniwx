@@ -1,0 +1,17 @@
+page {
+  background-color: var(--background-color);
+}
+.container {
+  padding: 30rpx 0 60rpx;
+}
+.settings-group {
+  margin-bottom: 24rpx;
+}
+.logout-btn-wrapper {
+  margin: 60rpx 30rpx 0;
+}
+.logout-btn {
+  color: #ff2442 !important;
+  border-radius: 16rpx !important;
+  font-weight: bold;
+}

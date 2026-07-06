@@ -1,0 +1,37 @@
+<view class="container">
+
+  <!-- 搜索与筛选 -->
+  <view class="header-action">
+    <view class="search-bar">
+      <van-icon name="search" color="#999" />
+      <input placeholder="搜索商品名称" class="search-input" value="{{keyword}}" bindinput="onSearchChange" />
+    </view>
+    <van-button type="primary" size="small" color="#1f1f1f" bindtap="addProduct">发布商品</van-button>
+  </view>
+
+  <view class="tabs-wrap">
+    <van-tabs active="{{activeTab}}" bind:change="onTabChange" color="#1f1f1f">
+      <van-tab title="出售中 ({{counts.online}})" name="online"></van-tab>
+      <van-tab title="已售罄 ({{counts.soldout}})" name="soldout"></van-tab>
+      <van-tab title="仓库中 ({{counts.offline}})" name="offline"></van-tab>
+    </van-tabs>
+  </view>
+
+  <!-- 商品列表 -->
+  <scroll-view scroll-y class="list-container">
+    <view class="product-item" wx:for="{{products}}" wx:key="_id">
+      <image src="{{item.image || 'https://via.placeholder.com/140/FFF0F5/FFB3C6?text=Image'}}" class="item-img" mode="aspectFill" />
+      <view class="item-info">
+        <view class="item-name">{{item.name}}</view>
+        <view class="item-price">¥{{item.price}}</view>
+        <view class="item-stat">总库存: {{item.stock}} | 总销量: {{item.sales}}</view>
+      </view>
+      <view class="item-actions">
+        <view class="btn" bindtap="editProduct" data-id="{{item._id}}">编辑</view>
+        <view class="btn {{item.isOnline ? 'danger' : 'primary'}}" bindtap="toggleOnline" data-id="{{item._id}}">
+          {{item.isOnline ? '下架' : '上架'}}
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

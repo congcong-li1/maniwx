@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="settings-group">
+    <van-cell-group inset>
+      <van-cell title="个人资料" is-link url="/packageCustomer/pages/profile_edit/index" />
+      <van-cell title="账号与安全" is-link url="/packageCustomer/pages/account_security/index" />
+    </van-cell-group>
+  </view>
+
+  <view class="settings-group">
+    <van-cell-group inset>
+      <van-cell title="消息通知" is-link url="/packageCustomer/pages/notification_settings/index" />
+      <van-cell title="清除缓存" is-link value="{{cacheSize}}" bindtap="clearCache" />
+    </van-cell-group>
+  </view>
+
+  <view class="settings-group">
+    <van-cell-group inset>
+      <van-cell title="关于我们" is-link url="/packageCustomer/pages/about_us/index" />
+      <van-cell title="用户协议" is-link url="/packageCustomer/pages/user_agreement/index" />
+      <van-cell title="隐私政策" is-link url="/packageCustomer/pages/privacy_policy/index" />
+    </van-cell-group>
+  </view>
+
+  <view class="logout-btn-wrapper" wx:if="{{isLogin}}">
+    <van-button type="default" block custom-class="logout-btn" bindtap="handleLogout">退出登录</van-button>
+  </view>
+</view>

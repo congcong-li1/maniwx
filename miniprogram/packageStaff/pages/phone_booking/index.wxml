@@ -1,0 +1,24 @@
+<view class="container">
+
+  <view class="form-container">
+    <view class="section-title">顾客信息</view>
+    <van-cell-group inset>
+      <van-field label="顾客手机号" placeholder="请输入11位手机号" type="number" maxlength="11" value="{{phone}}" bind:change="onPhoneChange" use-button-slot>
+        <van-button slot="button" size="small" type="primary" color="#1f1f1f" plain bindtap="checkMember">检索</van-button>
+      </van-field>
+      <van-field label="顾客称呼" placeholder="如: 张女士" value="{{name}}" bind:change="onNameChange" />
+    </van-cell-group>
+
+    <view class="section-title">服务信息</view>
+    <van-cell-group inset>
+      <van-cell title="预约门店" value="南山旗舰店" is-link />
+      <van-cell title="服务项目" value="{{service || '请选择'}}" is-link bindtap="chooseService" />
+      <van-cell title="指定技师" value="{{staff || '不指定/系统分配'}}" is-link bindtap="chooseStaff" />
+      <van-cell title="预约时间" value="{{date || '请选择日期'}}" is-link bindtap="chooseDate" />
+    </van-cell-group>
+  </view>
+
+  <view class="bottom-action">
+    <van-button type="primary" block color="#1f1f1f" bindtap="submitBooking">确认预约</van-button>
+  </view>
+</view>

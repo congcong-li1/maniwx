@@ -1,0 +1,77 @@
+<view class="container">
+
+  <!-- 教程视频/图文区 -->
+  <view class="tutorial-section">
+    <image src="https://via.placeholder.com/750x400/FFF0F5/FFB3C6?text=Tutorial" class="tutorial-img" mode="aspectFill" />
+    <view class="tutorial-text">
+      <view class="step-title">只需三步，测出准确尺寸</view>
+      <view class="step-item">1. 准备软尺或纸巾和直尺</view>
+      <view class="step-item">2. 沿着指甲表面最宽处测量</view>
+      <view class="step-item">3. 记录每根手指的毫米(mm)数</view>
+    </view>
+  </view>
+
+  <!-- 测量数据录入区 -->
+  <view class="measure-section">
+    <view class="section-title">我的尺寸档案</view>
+    
+    <view class="hand-box">
+      <view class="hand-title">左手 (mm)</view>
+      <view class="input-row">
+        <view class="input-item">
+          <text>大拇指</text>
+          <input type="number" model:value="{{leftThumb}}" placeholder="0" class="size-input" />
+        </view>
+        <view class="input-item">
+          <text>食指</text>
+          <input type="number" model:value="{{leftIndex}}" placeholder="0" class="size-input" />
+        </view>
+        <view class="input-item">
+          <text>中指</text>
+          <input type="number" model:value="{{leftMiddle}}" placeholder="0" class="size-input" />
+        </view>
+        <view class="input-item">
+          <text>无名指</text>
+          <input type="number" model:value="{{leftRing}}" placeholder="0" class="size-input" />
+        </view>
+        <view class="input-item">
+          <text>小拇指</text>
+          <input type="number" model:value="{{leftPinky}}" placeholder="0" class="size-input" />
+        </view>
+      </view>
+    </view>
+
+    <view class="hand-box">
+      <view class="hand-title">右手 (mm)</view>
+      <view class="input-row">
+        <view class="input-item">
+          <text>大拇指</text>
+          <input type="number" model:value="{{rightThumb}}" placeholder="0" class="size-input" />
+        </view>
+        <view class="input-item">
+          <text>食指</text>
+          <input type="number" model:value="{{rightIndex}}" placeholder="0" class="size-input" />
+        </view>
+        <view class="input-item">
+          <text>中指</text>
+          <input type="number" model:value="{{rightMiddle}}" placeholder="0" class="size-input" />
+        </view>
+        <view class="input-item">
+          <text>无名指</text>
+          <input type="number" model:value="{{rightRing}}" placeholder="0" class="size-input" />
+        </view>
+        <view class="input-item">
+          <text>小拇指</text>
+          <input type="number" model:value="{{rightPinky}}" placeholder="0" class="size-input" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 匹配的标准尺码 -->
+    <view class="match-result" wx:if="{{matchedSize}}">
+      基于您的测量，推荐尺码：<text class="highlight">{{matchedSize}}码</text>
+    </view>
+  </view>
+
+  <view class="bottom-btn" bindtap="saveSize">保存我的尺寸</view>
+</view>

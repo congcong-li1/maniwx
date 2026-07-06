@@ -1,0 +1,25 @@
+<view class="container">
+
+  <view class="verify-wrap">
+    <view class="scan-area" bindtap="scanCode">
+      <view class="scan-circle">
+        <van-icon name="scan" size="64px" color="#fff" />
+      </view>
+      <view class="scan-text">点击扫码顾客验单码</view>
+    </view>
+
+    <view class="divider">
+      <text>或</text>
+    </view>
+
+    <view class="input-area">
+      <view class="input-title">手动输入核销码</view>
+      <view class="code-box">
+        <input class="code-input" type="number" placeholder="请输入 12 位数字券码/订单码" value="{{verifyCode}}" bindinput="onCodeInput" maxlength="12" />
+      </view>
+      <van-button type="primary" block color="#1f1f1f" custom-class="btn-verify" bindtap="doVerify" disabled="{{verifyCode.length < 6}}">确认核销</van-button>
+    </view>
+  </view>
+
+  <van-dialog id="van-dialog" />
+</view>

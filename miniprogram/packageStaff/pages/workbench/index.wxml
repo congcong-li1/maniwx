@@ -1,0 +1,78 @@
+<view class="container">
+
+  <!-- 头部信息栏 -->
+  <view class="staff-header">
+    <view class="staff-info">
+      <image src="{{staffInfo.avatar}}" class="staff-avatar" />
+      <view class="staff-detail">
+        <view class="staff-name">{{staffInfo.name}} <text class="tag">今日值班</text></view>
+        <view class="staff-role">{{staffInfo.roleDesc}}</view>
+      </view>
+    </view>
+    
+    <!-- 数据概览 -->
+    <view class="data-board">
+      <view class="data-item">
+        <view class="data-num">{{todayOrders}}</view>
+        <view class="data-label">今日预约</view>
+      </view>
+      <view class="data-item">
+        <view class="data-num">{{pendingOrders}}</view>
+        <view class="data-label">待履约</view>
+      </view>
+      <view class="data-item">
+        <view class="data-num">{{completedOrders}}</view>
+        <view class="data-label">已完成</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作区 -->
+  <view class="action-grid">
+    <view class="action-item" bindtap="scanToVerify">
+      <view class="action-icon-box scan">
+        <van-icon name="scan" size="32px" color="#fff" />
+      </view>
+      <view class="action-text">扫码核销</view>
+    </view>
+    <view class="action-item" bindtap="goSchedule">
+      <view class="action-icon-box schedule">
+        <van-icon name="calendar-o" size="32px" color="#fff" />
+      </view>
+      <view class="action-text">我的排班</view>
+    </view>
+    <view class="action-item" bindtap="goMemberSearch">
+      <view class="action-icon-box member">
+        <van-icon name="search" size="32px" color="#fff" />
+      </view>
+      <view class="action-text">查会员</view>
+    </view>
+    <view class="action-item" bindtap="goPhoneBooking">
+      <view class="action-icon-box phone">
+        <van-icon name="phone-o" size="32px" color="#fff" />
+      </view>
+      <view class="action-text">电话预约录入</view>
+    </view>
+  </view>
+
+  <!-- 今日待办/预约列表 -->
+  <view class="todo-section">
+    <view class="section-title">今日待服务排期</view>
+    <view class="todo-list">
+      <view class="todo-card" wx:for="{{todos}}" wx:key="id">
+        <view class="todo-time">{{item.time}}</view>
+        <view class="todo-content">
+          <view class="todo-header">
+            <view class="customer-name">{{item.customerName}} <text class="vip-tag" wx:if="{{item.isVip}}">VIP</text></view>
+            <view class="todo-status {{item.status === 'pending' ? 'status-pending' : 'status-done'}}">{{item.statusDesc}}</view>
+          </view>
+          <view class="service-name">{{item.serviceName}}</view>
+          <view class="todo-actions" wx:if="{{item.status === 'pending'}}">
+            <view class="btn-verify" bindtap="onVerifyManual" data-id="{{item.id}}">手动核销</view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{todos.length === 0}}" class="empty-state">今天暂无排期哦~</view>
+    </view>
+  </view>
+</view>

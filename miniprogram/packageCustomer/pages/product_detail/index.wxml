@@ -1,0 +1,78 @@
+<view class="container">
+
+  <!-- 轮播主图 -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular>
+    <swiper-item wx:for="{{product.images}}" wx:key="*this">
+      <image src="{{item}}" class="banner-img" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 基础信息 -->
+  <view class="info-section">
+    <view class="price-row">
+      <text class="price-symbol">¥</text>
+      <text class="price-val">{{product.price}}</text>
+      <text class="original-price" wx:if="{{product.originalPrice}}">¥{{product.originalPrice}}</text>
+    </view>
+    <view class="product-name">{{product.name}}</view>
+    <view class="product-desc">{{product.desc}}</view>
+  </view>
+
+  <!-- 规格与服务 -->
+  <view class="sku-section">
+    <van-cell-group>
+      <van-cell title="选择规格" is-link value="{{selectedSku || '请选择'}}" bindtap="showSkuPopup" />
+      <van-cell title="发货" value="预计付款后48小时内发货" />
+      <van-cell title="保障" value="假一赔十 · 退货运费险 · 极速退款" />
+    </van-cell-group>
+  </view>
+
+  <!-- 图文详情 -->
+  <view class="detail-section">
+    <view class="section-title">图文详情</view>
+    <image wx:for="{{product.detailImages}}" wx:key="*this" src="{{item}}" class="detail-img" mode="widthFix" />
+  </view>
+
+  <!-- 底部操作栏 -->
+  <van-goods-action>
+    <van-goods-action-icon icon="chat-o" text="客服" />
+    <van-goods-action-icon icon="cart-o" text="购物车" info="{{cartCount}}" bindtap="goCart" />
+    <van-goods-action-button text="加入购物车" type="warning" bindtap="addCart" />
+    <van-goods-action-button text="立即购买" bindtap="buyNow" />
+  </van-goods-action>
+
+  <!-- SKU 弹窗 -->
+  <van-popup show="{{skuVisible}}" position="bottom" bind:close="hideSkuPopup" round>
+    <view class="sku-popup">
+      <view class="sku-header">
+        <image src="{{product.images[0]}}" class="sku-img" />
+        <view class="sku-header-info">
+          <view class="sku-price">¥{{product.price}}</view>
+          <view class="sku-stock">库存 {{product.stock}} 件</view>
+          <view class="sku-selected">已选：{{selectedSku || '未选择'}}</view>
+        </view>
+      </view>
+
+      <view class="sku-body">
+        <view class="sku-attr">
+          <view class="attr-name">尺寸</view>
+          <view class="attr-values">
+            <view class="attr-val {{item === selectedSku ? 'active' : ''}}" 
+                  wx:for="{{product.skus}}" wx:key="*this" 
+                  data-val="{{item}}" bindtap="onSelectSku">
+              {{item}}
+            </view>
+          </view>
+        </view>
+        <view class="sku-count">
+          <view class="count-name">购买数量</view>
+          <van-stepper value="{{buyCount}}" bind:change="onCountChange" />
+        </view>
+      </view>
+
+      <view class="sku-footer">
+        <van-button type="primary" block round color="var(--theme-color)" bindtap="confirmSku">确定</van-button>
+      </view>
+    </view>
+  </van-popup>
+</view>

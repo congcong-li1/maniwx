@@ -1,0 +1,60 @@
+page {
+  background: #f7f8fa;
+}
+.tab-margin {
+  margin-bottom: 20rpx;
+}
+.order-list {
+  padding: 0 20rpx 40rpx;
+}
+.order-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #eee;
+  padding-bottom: 20rpx;
+  margin-bottom: 20rpx;
+  font-size: 26rpx;
+}
+.order-no {
+  color: #666;
+}
+.status {
+  font-weight: 500;
+}
+.status.success { color: #07c160; }
+.status.fail { color: #ee0a24; }
+.status.warning { color: #ff976a; }
+
+.card-body {
+  font-size: 26rpx;
+  color: #333;
+}
+.info-row {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+.info-row .label {
+  color: #999;
+  width: 140rpx;
+}
+.amount-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx dashed #eee;
+}
+.amount-row .amount {
+  font-size: 32rpx;
+  color: #ee0a24;
+  font-weight: bold;
+  margin-left: 10rpx;
+}

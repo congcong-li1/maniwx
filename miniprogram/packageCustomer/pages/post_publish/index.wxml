@@ -1,0 +1,48 @@
+<view class="container">
+  <!-- 图片上传 -->
+  <view class="upload-section">
+    <view class="upload-list">
+      <view class="upload-item" wx:for="{{imageList}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" class="upload-img" />
+        <van-icon name="cross" class="delete-icon" bindtap="onDeleteImage" data-index="{{index}}" />
+      </view>
+      <view class="upload-btn" bindtap="onChooseImage" wx:if="{{imageList.length < 9}}">
+        <van-icon name="plus" size="32px" color="#ccc" />
+      </view>
+    </view>
+    <view class="upload-tip">最多支持上传9张图片/1个视频</view>
+  </view>
+
+  <!-- 内容输入 -->
+  <view class="input-section">
+    <input class="title-input" placeholder="填写标题会有更多赞哦~" placeholder-class="placeholder" model:value="{{title}}" />
+    <textarea class="content-input" placeholder="分享你的变美心得、体验或者款式细节..." placeholder-class="placeholder" maxlength="1000" model:value="{{content}}" />
+  </view>
+
+  <!-- 关联信息 -->
+  <view class="relation-section">
+    <van-cell-group inset>
+      <van-cell title="关联技师" is-link value="{{selectedTech.name || '选择为您服务的技师'}}" bindtap="showTechSelector" />
+      <van-cell title="关联服务" is-link value="{{selectedService.name || '选择做的项目（方便他人预约）'}}" bindtap="showServiceSelector" />
+      <van-cell title="添加标签" is-link value="{{tags || '美甲,显白'}}" bindtap="showTagInput" />
+    </van-cell-group>
+  </view>
+
+  <!-- 底部发布栏 -->
+  <view class="bottom-bar">
+    <view class="publish-btn {{title && content && imageList.length > 0 ? '' : 'disabled'}}" bindtap="onPublish">发布秀场</view>
+  </view>
+
+  <!-- 选择器与弹窗 -->
+  <van-popup show="{{showTechPicker}}" position="bottom" bind:close="closeTechPicker">
+    <van-picker show-toolbar title="选择技师" columns="{{techList}}" value-key="name" bind:cancel="closeTechPicker" bind:confirm="onConfirmTech" />
+  </van-popup>
+
+  <van-popup show="{{showServicePicker}}" position="bottom" bind:close="closeServicePicker">
+    <van-picker show-toolbar title="选择服务" columns="{{serviceList}}" value-key="name" bind:cancel="closeServicePicker" bind:confirm="onConfirmService" />
+  </van-popup>
+
+  <van-dialog use-slot title="添加标签" show="{{showTagDialog}}" show-cancel-button bind:close="closeTagDialog" bind:confirm="onConfirmTag">
+    <van-field model:value="{{tempTag}}" placeholder="请输入标签，如：美甲,显白" border="{{ false }}" />
+  </van-dialog>
+</view>

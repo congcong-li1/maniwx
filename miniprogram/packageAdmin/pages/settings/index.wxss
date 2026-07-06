@@ -1,0 +1,25 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 120rpx;
+}
+
+
+
+
+
+.settings-wrap {
+  margin-top: 20rpx;
+}
+.section-title {
+  font-size: 26rpx;
+  color: #999;
+  padding: 30rpx 40rpx 10rpx;
+}
+.van-cell-group__inset {
+  margin: 0 30rpx !important;
+}
+
+.bottom-action {
+  margin-top: 60rpx;
+  padding: 0 40rpx;
+}

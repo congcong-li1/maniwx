@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="title">用户服务协议</view>
+  <view class="content">
+    <view class="paragraph">欢迎您使用我们的服务！</view>
+    <view class="paragraph">本协议是您与本平台之间关于使用本服务所订立的协议。请您务必审慎阅读、充分理解各条款内容，特别是免除或限制责任的相应条款。</view>
+    <view class="paragraph">1. 服务说明：本平台为您提供在线预约、商品购买等服务。</view>
+    <view class="paragraph">2. 用户行为：您需承诺使用本服务时，不违反国家法律法规，不侵犯任何第三方的合法权益。</view>
+    <view class="paragraph">3. 责任限制：在法律允许的范围内，本平台对因使用或不能使用本服务而产生的任何直接、间接、偶然的损害不承担责任。</view>
+    <view class="paragraph">（此为示例协议内容，正式上线前请替换为完整的法律文本）</view>
+  </view>
+</view>

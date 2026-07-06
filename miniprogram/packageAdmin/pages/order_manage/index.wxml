@@ -1,0 +1,70 @@
+<view class="container">
+  <van-search value="{{ keyword }}" placeholder="输入订单号或手机号搜索" bind:change="onSearchChange" bind:search="onSearch" use-action-slot>
+    <view slot="action" bind:tap="onShowVerify">核销</view>
+  </van-search>
+
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" color="#1f1f1f" custom-class="tab-margin">
+    <van-tab title="全部" name="ALL"></van-tab>
+    <van-tab title="待支付" name="PENDING_PAY"></van-tab>
+    <van-tab title="待服务" name="PENDING_SERVICE"></van-tab>
+    <van-tab title="已完成" name="COMPLETED"></van-tab>
+    <van-tab title="退款/售后" name="REFUND"></van-tab>
+  </van-tabs>
+
+  <view class="order-list">
+    <view class="order-card" wx:for="{{orders}}" wx:key="_id">
+      <view class="card-header">
+        <text class="order-no">订单号: {{item._id}}</text>
+        <text class="status {{item.status === 'COMPLETED' ? 'success' : (item.status === 'REFUNDED' ? 'fail' : 'warning')}}">{{item.statusName}}</text>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <text class="label">下单时间:</text>
+          <text class="val">{{item.createTimeStr}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">用户联系:</text>
+          <text class="val">{{item.userName}} ({{item.userPhone}})</text>
+        </view>
+        <view class="info-row">
+          <text class="label">项目名称:</text>
+          <text class="val">{{item.itemName}}</text>
+        </view>
+        <view class="amount-row">
+          <text>总金额:</text>
+          <text class="amount">¥{{item.amount}}</text>
+        </view>
+        <view class="amount-row" wx:if="{{item.depositPaid}}">
+          <text>已付定金:</text>
+          <text class="amount" style="color: #666;">¥{{item.depositPaid}}</text>
+        </view>
+      </view>
+      <view class="card-footer" wx:if="{{item.status === 'PENDING_SERVICE'}}">
+        <view class="btn-wrap" style="display:flex; justify-content:flex-end; padding: 20rpx 0 10rpx;">
+          <van-button type="primary" color="var(--theme-color)" size="small" round data-id="{{item._id}}" bind:click="onCompleteOrder">完成服务并扣尾款</van-button>
+        </view>
+      </view>
+    </view>
+
+    <van-empty wx:if="{{orders.length === 0}}" description="暂无相关订单数据" />
+  </view>
+
+  <van-dialog
+    use-slot
+    title="输入核销码"
+    show="{{ showVerifyDialog }}"
+    show-cancel-button
+    bind:close="onVerifyClose"
+    bind:confirm="onVerifyConfirm"
+    confirm-button-color="var(--theme-color)"
+  >
+    <view style="padding: 30rpx 40rpx;">
+      <van-field
+        model:value="{{ verifyCode }}"
+        placeholder="请输入订单号后6位"
+        border="{{ false }}"
+        input-align="center"
+      />
+    </view>
+  </van-dialog>
+</view>

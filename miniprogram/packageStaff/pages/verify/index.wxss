@@ -1,0 +1,92 @@
+page {
+  background-color: #fff;
+}
+
+
+
+
+
+.verify-wrap {
+  
+  padding: 80rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scan-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+.scan-circle {
+  width: 240rpx;
+  height: 240rpx;
+  background: linear-gradient(135deg, #333 0%, #1f1f1f 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.15);
+  margin-bottom: 30rpx;
+}
+.scan-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.divider {
+  width: 100%;
+  text-align: center;
+  position: relative;
+  margin: 40rpx 0;
+}
+.divider::before, .divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #eee;
+}
+.divider::before {
+  left: 0;
+}
+.divider::after {
+  right: 0;
+}
+.divider text {
+  font-size: 24rpx;
+  color: #999;
+  background: #fff;
+  padding: 0 20rpx;
+}
+
+.input-area {
+  width: 100%;
+}
+.input-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+.code-box {
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+}
+.code-input {
+  font-size: 36rpx;
+  letter-spacing: 4rpx;
+  text-align: center;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+.btn-verify {
+  height: 88rpx !important;
+  font-size: 32rpx !important;
+  border-radius: 12rpx !important;
+}

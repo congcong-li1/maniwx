@@ -1,0 +1,61 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 40rpx;
+}
+
+
+
+
+
+.header-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+}
+.tip {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.biz-list {
+  padding: 0 30rpx;
+}
+.biz-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.02);
+}
+.drag-icon {
+  font-size: 40rpx;
+  color: #ccc;
+  margin-right: 20rpx;
+  cursor: grab;
+}
+.biz-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #eee;
+  margin-right: 20rpx;
+}
+.biz-info {
+  flex: 1;
+}
+.biz-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+.biz-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+.biz-switch {
+  margin-left: 20rpx;
+}

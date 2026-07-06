@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="list">
+    <view class="banner-card" wx:for="{{banners}}" wx:key="_id">
+      <view class="banner-preview {{item.bgClass}}">
+        <image wx:if="{{item.image}}" src="{{item.image}}" class="preview-bg-img" mode="aspectFill" />
+        <view class="hero-content" wx:if="{{!item.image}}">
+          <view class="hero-title">{{item.title}}</view>
+          <view class="hero-btn">{{item.btnText}}</view>
+        </view>
+        <view class="hero-circle-1" wx:if="{{!item.image}}"></view>
+        <view class="hero-circle-2" wx:if="{{!item.image}}"></view>
+      </view>
+      <view class="card-actions">
+        <van-button size="small" type="primary" plain bindtap="onEdit" data-index="{{index}}">编辑</van-button>
+        <van-button size="small" type="danger" plain bindtap="onDelete" data-index="{{index}}" style="margin-left:20rpx;">删除</van-button>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn-wrapper">
+    <van-button type="primary" block custom-class="add-btn" bindtap="onAdd">新增轮播图</van-button>
+  </view>
+
+  <!-- Edit Popup -->
+  <van-popup show="{{showPopup}}" position="bottom" bind:close="onClosePopup" custom-style="height: 65%;">
+    <view class="popup-header">
+      <text class="popup-title">{{editIndex === -1 ? '新增轮播图' : '编辑轮播图'}}</text>
+      <van-icon name="cross" bindtap="onClosePopup" />
+    </view>
+    <van-cell-group>
+      <view class="upload-banner-box">
+        <view class="upload-label">自定义主图</view>
+        <view class="upload-area" bindtap="onChooseImage">
+          <image wx:if="{{currentForm.image}}" src="{{currentForm.image}}" mode="aspectFill" class="preview-img" />
+          <van-icon wx:else name="photograph" size="40px" color="#ccc" />
+        </view>
+      </view>
+      <van-field label="主标题" value="{{currentForm.title}}" placeholder="如: 探索指尖浪漫" bind:change="onInput" data-field="title" />
+      <van-cell title="启用状态">
+        <van-switch checked="{{currentForm.isActive}}" bind:change="onInput" data-field="isActive" size="24px" slot="right-icon" />
+      </van-cell>
+    </van-cell-group>
+    <view class="popup-footer">
+      <van-button type="primary" block custom-class="add-btn" bindtap="onSave">保存修改</van-button>
+    </view>
+  </van-popup>
+
+  <!-- Theme Picker Popup -->
+  <van-popup show="{{showTheme}}" position="bottom" bind:close="closeThemePicker">
+    <van-picker
+      show-toolbar
+      title="选择主题颜色"
+      columns="{{ themeColumns }}"
+      bind:cancel="closeThemePicker"
+      bind:confirm="onThemeConfirm"
+    />
+  </van-popup>
+</view>

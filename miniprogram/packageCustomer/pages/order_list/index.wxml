@@ -1,0 +1,63 @@
+<view class="container">
+
+  <!-- 顶部状态分类 -->
+  <view class="tabs">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" data-type="all" bindtap="switchTab">全部</view>
+    <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}" data-type="pending" bindtap="switchTab">待服务</view>
+    <view class="tab-item {{currentTab === 'unpaid' ? 'active' : ''}}" data-type="unpaid" bindtap="switchTab">待付款</view>
+    <view class="tab-item {{currentTab === 'comment' ? 'active' : ''}}" data-type="comment" bindtap="switchTab">待评价</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view scroll-y class="order-list">
+    <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id">
+      <view class="order-header">
+        <view class="shop-name"><van-icon name="shop-o" /> {{item.storeName}}</view>
+        <view class="order-status {{item.statusClass}}">{{item.statusDesc}}</view>
+      </view>
+      
+      <view class="order-goods" wx:for="{{item.goods}}" wx:for-item="g" wx:key="id">
+        <image src="{{g.image}}" class="goods-img" mode="aspectFill" />
+        <view class="goods-info">
+          <view class="goods-name">{{g.name}}</view>
+          <view class="goods-sku" wx:if="{{g.sku}}">{{g.sku}}</view>
+          <view class="goods-price-row">
+            <view class="goods-price">¥{{g.price}}</view>
+            <view class="goods-count">x{{g.count}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="order-total">
+        <text>共{{item.totalCount}}件商品 实付款：</text>
+        <text class="total-price">¥{{item.totalPrice}}</text>
+      </view>
+
+      <view class="order-actions">
+        <view class="btn outline" wx:if="{{item.status === 'unpaid'}}">取消订单</view>
+        <view class="btn primary" wx:if="{{item.status === 'unpaid'}}">去支付</view>
+        <view class="btn outline" wx:if="{{item.status === 'pending'}}">联系门店</view>
+        <view class="btn primary" wx:if="{{item.status === 'pending'}}" data-id="{{item.id}}" bindtap="onShowVerifyCode">查看核销码</view>
+        <view class="btn outline" wx:if="{{item.status === 'done'}}">申请售后</view>
+        <view class="btn primary" wx:if="{{item.status === 'done'}}">去评价</view>
+      </view>
+    </view>
+    
+    <view wx:if="{{filteredOrders.length === 0}}" class="empty-state">
+      <van-empty description="暂无相关订单" />
+    </view>
+  </scroll-view>
+
+  <van-dialog
+    use-slot
+    title="核销码"
+    show="{{ showCodeDialog }}"
+    bind:close="onCodeClose"
+    confirm-button-color="var(--theme-color)"
+  >
+    <view style="padding: 40rpx; text-align: center;">
+      <view style="font-size: 28rpx; color: #666; margin-bottom: 20rpx;">请向店员出示以下核销码</view>
+      <view style="font-size: 48rpx; font-weight: bold; color: var(--theme-color); letter-spacing: 10rpx;">{{ currentVerifyCode }}</view>
+    </view>
+  </van-dialog>
+</view>

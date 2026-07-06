@@ -1,0 +1,53 @@
+<view class="container">
+
+  <!-- 顶部日期切换 -->
+  <view class="date-scroll-wrap">
+    <scroll-view scroll-x class="date-scroll" enable-flex>
+      <view class="date-item {{currentDate === item.date ? 'active' : ''}}" 
+            wx:for="{{dateList}}" wx:key="date" 
+            bindtap="selectDate" data-date="{{item.date}}">
+        <view class="day-text">{{item.dayText}}</view>
+        <view class="date-text">{{item.dateText}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 排班网格区 -->
+  <view class="schedule-grid">
+    <!-- 时间刻度条 -->
+    <view class="time-axis">
+      <view class="time-slot" wx:for="{{timeSlots}}" wx:key="*this">{{item}}</view>
+    </view>
+    
+    <!-- 技师列 -->
+    <scroll-view scroll-x class="tech-scroll" enable-flex>
+      <view class="tech-col" wx:for="{{techList}}" wx:key="id">
+        <view class="tech-header">
+          <image src="{{item.avatar}}" class="tech-avatar" />
+          <view class="tech-name">{{item.name}}</view>
+        </view>
+        <view class="tech-body">
+          <view class="cell" wx:for="{{timeSlots}}" wx:for-item="ts" wx:key="*this" bindtap="clickCell" data-techid="{{item.id}}" data-time="{{ts}}">
+            <!-- 预约块 -->
+            <view class="booking-block {{b.type}}" 
+                  wx:for="{{item.bookings}}" wx:for-item="b" wx:key="id"
+                  wx:if="{{b.startTime === ts}}" catchtap="clickCell">
+              {{b.customerName}}
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <van-empty wx:if="{{techList.length === 0}}" description="暂无技师数据，请先在技师管理中添加" />
+    </scroll-view>
+  </view>
+
+  <!-- 手动锁定排班弹窗 -->
+  <van-dialog use-slot title="锁定排班档期" show="{{ showDialog }}" show-cancel-button bind:close="onDialogClose" bind:confirm="onDialogConfirm">
+    <view style="padding: 20rpx 30rpx; font-size: 28rpx; color:#666;">
+      锁定时间段: {{currentDate}} {{selectedTime}}
+    </view>
+    <van-field label="锁定原因" value="{{ blockReason }}" placeholder="请输入内部占用/休息原因" bind:change="onReasonChange" />
+  </van-dialog>
+
+</view>

@@ -1,0 +1,32 @@
+<view class="container">
+
+  <view class="form-container">
+    <view class="section-title">基础配置</view>
+    <van-cell-group inset>
+      <van-field label="业务线名称" placeholder="如: 美甲 / 美睫 / 头疗" value="{{bizName}}" bind:change="onNameChange" />
+      <van-field label="一句话简介" placeholder="业务线副标题描述，展示在首页" value="{{bizDesc}}" bind:change="onDescChange" />
+      
+      <!-- 修正了点击范围，将事件绑定在整行 Cell 上 -->
+      <van-cell title="业务线图标" is-link bind:click="uploadImage">
+        <view slot="right-icon" class="img-slot">
+          <image src="{{bizIcon}}" class="upload-img" mode="aspectFill" wx:if="{{bizIcon}}" />
+          <van-icon name="photograph" size="24px" color="#999" wx:else />
+        </view>
+      </van-cell>
+    </van-cell-group>
+
+    <view class="section-title">高级展现设置</view>
+    <van-cell-group inset>
+      <van-field label="排序权重" placeholder="数字越大越靠前 (如: 100)" type="number" value="{{sortWeight}}" bind:change="onWeightChange" />
+      <van-cell title="卡片主题色" is-link value="{{themeColorName || '默认浅粉色'}}" bind:click="chooseThemeColor" />
+      <van-cell title="是否启用" center>
+        <van-switch slot="right-icon" checked="{{isOpen}}" size="24px" active-color="#1f1f1f" bind:change="onStatusChange" />
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <view class="bottom-action">
+    <van-button type="primary" block color="#1f1f1f" bindtap="saveBiz">保存业务线配置</van-button>
+    <van-button type="default" block custom-class="del-btn" bindtap="deleteBiz" wx:if="{{isEdit}}">删除该业务线</van-button>
+  </view>
+</view>

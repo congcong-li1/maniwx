@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="search-wrap">
+    <van-search value="{{ keyword }}" placeholder="请输入会员手机号 / 姓名搜索" use-action-slot bind:change="onChange" bind:search="onSearch">
+      <view slot="action" bind:tap="onSearch">搜索</view>
+    </van-search>
+  </view>
+
+  <view class="result-list" wx:if="{{hasSearched}}">
+    <view class="member-card" wx:for="{{members}}" wx:key="id">
+      <view class="card-header">
+        <image class="avatar" src="{{item.avatar}}" />
+        <view class="info">
+          <view class="name-row">
+            <text class="name">{{item.name}}</text>
+            <van-tag type="danger">{{item.level}}</van-tag>
+          </view>
+          <view class="phone">{{item.phone}}</view>
+        </view>
+      </view>
+      <view class="card-body">
+        <view class="stat">
+          <view class="label">可用余额</view>
+          <view class="val">¥{{item.balance}}</view>
+        </view>
+        <view class="stat">
+          <view class="label">累计到店</view>
+          <view class="val">{{item.visitCount}}次</view>
+        </view>
+        <view class="stat">
+          <view class="label">上次到店</view>
+          <view class="val" style="font-size:24rpx; line-height:36rpx;">{{item.lastVisit}}</view>
+        </view>
+      </view>
+      <view class="card-footer">
+        <van-button size="small" type="primary" plain bindtap="bookForMember">帮TA预约</van-button>
+      </view>
+    </view>
+
+    <van-empty wx:if="{{members.length === 0}}" description="未查到对应的会员信息" />
+  </view>
+</view>

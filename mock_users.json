@@ -1,0 +1,6 @@
+{"_id":"mock_c1","role":"customer","phone":"13800138001","nickname":"测试顾客-王女士","avatarUrl":"https://via.placeholder.com/120/FFE4E1/FF69B4?text=Wang","balance":1500,"createTime":{"$date":"2026-07-01T10:00:00.000Z"}}
+{"_id":"mock_c2","role":"customer","phone":"13800138002","nickname":"测试顾客-李先生","avatarUrl":"https://via.placeholder.com/120/E8F5E9/4CAF50?text=Li","balance":0,"createTime":{"$date":"2026-07-02T14:30:00.000Z"}}
+{"_id":"mock_c3","role":"customer","phone":"13800138003","nickname":"测试顾客-赵小姐","avatarUrl":"https://via.placeholder.com/120/FFF3E0/FF9800?text=Zhao","balance":200,"createTime":{"$date":"2026-07-03T09:15:00.000Z"}}
+{"_id":"mock_s1","role":"staff","phone":"13900139001","nickname":"Tony老师","name":"Tony","avatarUrl":"https://via.placeholder.com/120/E1F5FE/03A9F4?text=Tony","title":"高级发型师","isBusy":false,"createTime":{"$date":"2026-06-15T08:00:00.000Z"}}
+{"_id":"mock_s2","role":"staff","phone":"13900139002","nickname":"Kevin老师","name":"Kevin","avatarUrl":"https://via.placeholder.com/120/F3E5F5/9C27B0?text=Kevin","title":"资深美甲师","isBusy":true,"createTime":{"$date":"2026-06-20T08:00:00.000Z"}}
+{"_id":"mock_s3","role":"staff","phone":"13900139003","nickname":"Lucy美容师","name":"Lucy","avatarUrl":"https://via.placeholder.com/120/FCE4EC/E91E63?text=Lucy","title":"美容店长","isBusy":false,"createTime":{"$date":"2026-06-10T08:00:00.000Z"}}

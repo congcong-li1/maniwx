@@ -1,0 +1,144 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/inspiration/index",
+    "pages/booking/index",
+    "pages/mall/index",
+    "pages/user/index",
+    "pages/login/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "美业",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#333333",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home_active.png"
+      },
+      {
+        "pagePath": "pages/inspiration/index",
+        "text": "秀场",
+        "iconPath": "assets/icons/inspiration.png",
+        "selectedIconPath": "assets/icons/inspiration_active.png"
+      },
+      {
+        "pagePath": "pages/booking/index",
+        "text": "预约",
+        "iconPath": "assets/icons/booking.png",
+        "selectedIconPath": "assets/icons/booking_active.png"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "text": "我的",
+        "iconPath": "assets/icons/user.png",
+        "selectedIconPath": "assets/icons/user_active.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "van-button": "@vant/weapp/button/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-cell-group": "@vant/weapp/cell-group/index",
+    "van-card": "@vant/weapp/card/index",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "van-grid": "@vant/weapp/grid/index",
+    "van-grid-item": "@vant/weapp/grid-item/index",
+    "van-image": "@vant/weapp/image/index",
+    "van-field": "@vant/weapp/field/index",
+    "van-switch": "@vant/weapp/switch/index",
+    "van-search": "@vant/weapp/search/index",
+    "van-tag": "@vant/weapp/tag/index",
+    "van-empty": "@vant/weapp/empty/index",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-picker": "@vant/weapp/picker/index",
+    "van-datetime-picker": "@vant/weapp/datetime-picker/index"
+  },
+  "sitemapLocation": "sitemap.json",
+  "subpackages": [
+    {
+      "root": "packageCustomer",
+      "pages": [
+        "pages/service_detail/index",
+        "pages/booking_time/index",
+        "pages/order_confirm/index",
+        "pages/booking_success/index",
+        "pages/post_detail/index",
+        "pages/post_publish/index",
+        "pages/my_posts/index",
+        "pages/product_detail/index",
+        "pages/cart/index",
+        "pages/order_list/index",
+        "pages/size_helper/index",
+        "pages/balance/index",
+        "pages/recharge/index",
+        "pages/coupons/index",
+        "pages/booking_history/index",
+        "pages/settings/index",
+        "pages/profile_edit/index",
+        "pages/about_us/index",
+        "pages/account_security/index",
+        "pages/notification_settings/index",
+        "pages/user_agreement/index",
+        "pages/privacy_policy/index"
+      ]
+    },
+    {
+      "root": "packageStaff",
+      "pages": [
+        "pages/workbench/index",
+        "pages/booking_manage/index",
+        "pages/verify/index",
+        "pages/phone_booking/index",
+        "pages/member_search/index"
+      ]
+    },
+    {
+      "root": "packageManager",
+      "pages": [
+        "pages/workbench/index",
+        "pages/schedule_manage/index",
+        "pages/staff_manage/index",
+        "pages/member_manage/index",
+        "pages/member_detail/index"
+      ]
+    },
+    {
+      "root": "packageAdmin",
+      "pages": [
+        "pages/workbench/index",
+        "pages/store_manage/index",
+        "pages/biz_manage/index",
+        "pages/service_manage/index",
+        "pages/product_manage/index",
+        "pages/marketing/index",
+        "pages/finance/index",
+        "pages/settings/index",
+        "pages/store_edit/index",
+        "pages/biz_edit/index",
+        "pages/service_edit/index",
+        "pages/product_edit/index",
+        "pages/finance_refund/index",
+        "pages/coupon_edit/index",
+        "pages/group_edit/index",
+        "pages/seckill_edit/index",
+        "pages/vip_recharge/index",
+        "pages/admin_manage/index",
+        "pages/banner_manage/index",
+        "pages/order_manage/index"
+      ]
+    }
+  ]
+}

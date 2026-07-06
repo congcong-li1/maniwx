@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="custom-nav">
+    <view class="nav-title">美业商城</view>
+  </view>
+
+  <view class="content">
+    <!-- 顶部分类 -->
+    <scroll-view scroll-x class="category-scroll">
+      <view class="category-list">
+        <view class="category-item {{activeCategory === item.id ? 'active' : ''}}" 
+              wx:for="{{categories}}" wx:key="id" 
+              bindtap="onCategoryClick" data-id="{{item.id}}">
+          <image src="{{item.icon}}" class="category-icon" />
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 穿戴甲专用Banner（当选中穿戴甲时显示） -->
+    <view class="size-helper-banner" wx:if="{{activeCategory === 'nail_art'}}" bindtap="goSizeHelper">
+      <view class="banner-text">不知道戴什么尺寸？使用<text class="highlight">智能尺寸助手</text></view>
+      <van-icon name="arrow" color="#FF69B4" />
+    </view>
+    <!-- 商品列表 (双列瀑布流结构或网格) -->
+    <view class="product-grid">
+      <view class="product-card" wx:for="{{products}}" wx:key="_id" bindtap="goProductDetail" data-id="{{item._id}}">
+        <image src="{{item.image || item.images[0] || 'https://via.placeholder.com/330x330/FFF0F5/FFB3C6?text=P'}}" class="product-img" mode="aspectFill" />
+        <view class="product-info">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-sales">已售 {{item.sales || 0}}</view>
+          <view class="product-bottom">
+            <view class="product-price">¥{{item.price}}</view>
+            <van-icon name="cart-circle" class="cart-btn" size="24px" color="var(--theme-color)" catchtap="addToCart" data-item="{{item}}" />
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:if="{{products.length === 0}}" class="empty-state">
+      <van-icon name="shop-o" size="48px" color="var(--text-color-muted)" />
+      <view class="empty-text">该分类暂无商品</view>
+    </view>
+  </view>
+
+  <!-- 悬浮购物车入口 -->
+  <view class="fab-cart" bindtap="goCart">
+    <van-icon name="shopping-cart-o" size="24px" color="#fff" />
+    <view class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+  </view>
+</view>

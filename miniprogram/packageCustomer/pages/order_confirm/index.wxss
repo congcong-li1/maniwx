@@ -1,0 +1,144 @@
+page {
+  background-color: var(--background-color);
+  padding-bottom: 140rpx;
+}
+
+
+
+
+
+.content {
+  
+}
+
+.address-section {
+  display: flex;
+  align-items: center;
+  background: var(--card-bg);
+  margin: 20rpx 30rpx;
+  padding: 30rpx;
+  border-radius: 16rpx;
+}
+.address-info {
+  flex: 1;
+  margin: 0 20rpx;
+}
+.contact-info {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 8rpx;
+}
+.detail-addr {
+  font-size: 26rpx;
+  color: var(--text-color-secondary);
+}
+.address-empty {
+  flex: 1;
+  margin-left: 20rpx;
+  font-size: 30rpx;
+  color: var(--text-color-muted);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin: 0 30rpx 20rpx;
+}
+
+.goods-section {
+  background: var(--card-bg);
+  margin: 0 30rpx 20rpx;
+  padding: 30rpx;
+  border-radius: 16rpx;
+}
+.goods-item {
+  display: flex;
+  margin-bottom: 30rpx;
+}
+.goods-item:last-child {
+  margin-bottom: 0;
+}
+.goods-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  background: #eee;
+  margin-right: 20rpx;
+}
+.goods-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.goods-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-color);
+}
+.goods-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.goods-price {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--theme-color);
+}
+.goods-count {
+  font-size: 26rpx;
+  color: var(--text-color-secondary);
+}
+
+.info-section {
+  margin-bottom: 20rpx;
+}
+.van-cell-group__inset {
+  margin: 0 30rpx !important;
+}
+
+.payment-section {
+  margin-bottom: 20rpx;
+  padding-top: 20rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05);
+  z-index: 100;
+}
+.total-box {
+  display: flex;
+  align-items: baseline;
+}
+.total-label {
+  font-size: 28rpx;
+  color: var(--text-color);
+}
+.total-price {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: var(--theme-color);
+}
+.submit-btn {
+  background: var(--theme-color);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 20rpx 60rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 8rpx 16rpx rgba(247,143,167,0.3);
+}

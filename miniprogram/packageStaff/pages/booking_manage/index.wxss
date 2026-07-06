@@ -1,0 +1,97 @@
+page {
+  background-color: var(--background-color);
+}
+
+
+
+
+
+.tab-margin {
+  
+}
+
+.booking-list {
+  padding: 20rpx;
+}
+.booking-card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 28rpx;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1px dashed #eee;
+}
+.time {
+  font-weight: bold;
+  color: #333;
+}
+.status {
+  font-size: 24rpx;
+}
+.status.pending {
+  color: #ff4d4f;
+}
+.status.served {
+  color: #52c41a;
+}
+
+.customer-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+.c-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 6rpx;
+  display: flex;
+  align-items: center;
+}
+.phone-icon {
+  margin-left: 10rpx;
+  color: #1989fa;
+  font-size: 32rpx;
+  padding: 10rpx;
+}
+.c-phone {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.service-box {
+  background: #f8f8f8;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+.highlight {
+  color: #1f1f1f;
+  font-weight: bold;
+}
+.s-room {
+  margin-top: 10rpx;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30rpx;
+}
+.opacity-lower {
+  opacity: 0.6;
+}

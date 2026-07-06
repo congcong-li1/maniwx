@@ -1,0 +1,77 @@
+<view class="container">
+
+  <view class="search-bar">
+    <van-search value="{{ keyword }}" placeholder="搜索会员手机号 / 姓名" use-action-slot bind:change="onSearchChange" bind:search="onSearch">
+      <view slot="action" bind:tap="onSearch">搜索</view>
+    </van-search>
+  </view>
+
+  <view class="member-stats">
+    <view class="stat-item">
+      <view class="stat-val">{{stats.total}}</view>
+      <view class="stat-label">总会员数</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-val">¥{{stats.balance}}</view>
+      <view class="stat-label">储值余额</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-val">{{stats.newMonth}}</view>
+      <view class="stat-label">本月新增</view>
+    </view>
+  </view>
+
+  <view class="member-list">
+    <view class="member-card" wx:for="{{members}}" wx:key="_id" bindtap="navToDetail" data-id="{{item._id}}">
+      <image class="avatar" src="{{item.avatarUrl || 'https://via.placeholder.com/120/FFE4E1/FF69B4?text=U'}}" />
+      <view class="info">
+        <view class="name-row">
+          <text class="name">{{item.nickname || '微信用户'}}</text>
+          <van-tag type="danger" wx:if="{{item.level === 'SVIP'}}">SVIP</van-tag>
+          <van-tag type="warning" wx:elif="{{item.level === 'VIP'}}">VIP</van-tag>
+          <van-tag type="primary" wx:else>普通</van-tag>
+        </view>
+        <view class="phone">{{item.phone}}</view>
+      </view>
+      <view class="asset">
+        <view class="balance">余额: ¥{{item.balance}}</view>
+      </view>
+      <view class="action">
+        <van-button 
+          type="primary" 
+          size="small" 
+          color="var(--theme-color)" 
+          round
+          catchtap="onTapRecharge"
+          data-user="{{item}}"
+          disabled="{{!item.phone}}"
+        >
+          充值
+        </van-button>
+      </view>
+    </view>
+  </view>
+
+  <van-dialog
+    use-slot
+    title="为 {{targetUser.nickname || '顾客'}} 充值"
+    show="{{ showDialog }}"
+    show-cancel-button
+    bind:close="onDialogClose"
+    bind:confirm="onConfirmRecharge"
+    confirm-button-color="var(--theme-color)"
+  >
+    <view class="dialog-content" style="padding: 30rpx 40rpx;">
+      <view class="dialog-tip" style="font-size: 26rpx; color: #666; margin-bottom: 20rpx; text-align: center;">当前余额: ¥{{targetUser.balance || '0.00'}}</view>
+      <van-field
+        model:value="{{ amount }}"
+        type="digit"
+        label="充值金额"
+        placeholder="请输入金额 (元)"
+        border="{{ false }}"
+        input-align="right"
+      />
+    </view>
+  </van-dialog>
+
+</view>

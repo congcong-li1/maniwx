@@ -1,0 +1,38 @@
+<view class="container">
+
+  <!-- 搜索与筛选 -->
+  <view class="header-action">
+    <view class="search-bar">
+      <van-icon name="search" color="#999" />
+      <input placeholder="搜索服务名称" class="search-input" value="{{keyword}}" bindinput="onSearchChange" />
+    </view>
+    <van-button type="primary" size="small" color="#1f1f1f" bindtap="addService">新增项目</van-button>
+  </view>
+
+  <view class="filter-bar">
+    <van-dropdown-menu active-color="#1f1f1f">
+      <van-dropdown-item value="{{bizOption}}" options="{{bizList}}" bind:change="onBizChange" />
+      <van-dropdown-item value="{{statusOption}}" options="{{statusList}}" bind:change="onStatusChange" />
+    </van-dropdown-menu>
+  </view>
+
+  <!-- 服务列表 -->
+  <scroll-view scroll-y class="list-container">
+    <view class="service-item" wx:for="{{services}}" wx:key="_id">
+      <image src="{{item.image || 'https://via.placeholder.com/140/FFF0F5/FFB3C6?text=Image'}}" class="item-img" mode="aspectFill" />
+      <view class="item-info">
+        <view class="item-name">{{item.name}}</view>
+        <view class="item-tags">
+          <text class="tag">{{item.bizName}}</text>
+          <text class="tag time">{{item.duration}}分钟</text>
+        </view>
+        <view class="item-price">¥{{item.price}} <text class="vip-price">VIP ¥{{item.vipPrice}}</text></view>
+      </view>
+      <view class="item-switch">
+        <view class="status-text {{item.isOnline ? 'on' : 'off'}}">{{item.isOnline ? '已上架' : '已下架'}}</view>
+        <van-switch checked="{{item.isOnline}}" size="20px" active-color="#1890ff" bind:change="toggleOnline" data-id="{{item._id}}" />
+        <view class="edit-btn" bindtap="editService" data-id="{{item._id}}">编辑</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

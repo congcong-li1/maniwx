@@ -1,0 +1,32 @@
+<view class="container">
+
+  <!-- 分类 Tabs -->
+  <view class="tabs">
+    <view class="tab-item {{currentTab === 'unused' ? 'active' : ''}}" data-type="unused" bindtap="switchTab">未使用</view>
+    <view class="tab-item {{currentTab === 'used' ? 'active' : ''}}" data-type="used" bindtap="switchTab">已使用/过期</view>
+  </view>
+
+  <scroll-view scroll-y class="coupon-list">
+    <view class="coupon-card {{item.status !== 'unused' ? 'disabled' : ''}}" wx:for="{{filteredCoupons}}" wx:key="id">
+      <view class="coupon-left">
+        <view class="coupon-price">
+          <text class="symbol">¥</text>{{item.amount}}
+        </view>
+        <view class="coupon-condition">满{{item.minPoint}}可用</view>
+      </view>
+      <view class="coupon-right">
+        <view class="coupon-name">{{item.name}}</view>
+        <view class="coupon-time">有效期至 {{item.expireTime}}</view>
+        <view class="coupon-desc">{{item.desc}}</view>
+      </view>
+      <view class="coupon-action" wx:if="{{item.status === 'unused'}}">
+        <view class="btn-use" bindtap="goUse">去使用</view>
+      </view>
+      <image src="/images/used-stamp.png" class="stamp" wx:if="{{item.status === 'used'}}" />
+    </view>
+
+    <view wx:if="{{filteredCoupons.length === 0}}" class="empty-state">
+      <van-empty description="暂无优惠券" />
+    </view>
+  </scroll-view>
+</view>

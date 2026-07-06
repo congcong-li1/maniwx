@@ -1,0 +1,31 @@
+<view class="container">
+
+  <view class="finance-header">
+    <view class="header-title">本月累计流水 (元)</view>
+    <view class="header-amount">¥{{totalRevenue}}</view>
+    <view class="header-desc">自动统计当月真实入账</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">营收结构</view>
+    <view class="chart-box">
+      <view class="legend-list" wx:if="{{totalRevenue > 0}}">
+        <view class="legend-item"><view class="dot c1"></view>会员充值 {{percentages.recharge}}% (¥{{structure.recharge}})</view>
+        <view class="legend-item"><view class="dot c2"></view>项目散客 {{percentages.service}}% (¥{{structure.service}})</view>
+        <view class="legend-item"><view class="dot c3"></view>商城零售 {{percentages.retail}}% (¥{{structure.retail}})</view>
+      </view>
+      <van-empty wx:else description="暂无营收数据" image-size="60" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">财务与订单操作</view>
+    <van-cell-group inset>
+      <van-cell title="历史订单流水" is-link bindtap="navTo" data-url="/packageAdmin/pages/order_manage/index" />
+      <van-cell title="退款审核" is-link value="{{refundCount > 0 ? refundCount + '个待处理' : ''}}" value-class="red-text" bindtap="navTo" data-url="/packageAdmin/pages/finance_refund/index" />
+      <van-cell title="门店提现审批" is-link />
+      <van-cell title="发票管理" is-link />
+    </van-cell-group>
+  </view>
+
+</view>

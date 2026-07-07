@@ -1,10 +1,6 @@
 <view class="container">
 
   <view class="grid-menu">
-    <view class="grid-item" bindtap="navTo" data-type="coupon">
-      <view class="icon-wrap c1"><van-icon name="coupon-o" size="32px" color="#fff" /></view>
-      <view class="grid-text">优惠券</view>
-    </view>
 
     <view class="grid-item" bindtap="navTo" data-type="group">
       <view class="icon-wrap c3"><van-icon name="friends-o" size="32px" color="#fff" /></view>
@@ -21,20 +17,6 @@
   <van-tabs active="{{ activeTab }}" bind:change="onTabChange" color="#1f1f1f">
     <van-tab title="进行中">
       <view class="activity-list">
-        <view class="act-card">
-          <view class="act-header">
-            <text class="act-name">新人专享50元代金券</text>
-            <text class="act-status on">发放中</text>
-          </view>
-          <view class="act-body">
-            <view class="act-data">已领: 1,204 <text class="divider">|</text> 已核销: 345</view>
-            <view class="act-time">截止: 2026-12-31</view>
-          </view>
-          <view class="act-footer">
-            <view class="btn" bindtap="stopAct">停止发放</view>
-            <view class="btn primary" bindtap="editAct">管理</view>
-          </view>
-        </view>
 
         <view class="act-card">
           <view class="act-header">

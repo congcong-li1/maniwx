@@ -61,11 +61,33 @@ page {
   display: flex;
   align-items: center;
   margin-bottom: 10rpx;
+  flex-wrap: wrap;
 }
 .name {
   font-size: 30rpx;
   font-weight: bold;
-  margin-right: 10rpx;
+  margin-right: 12rpx;
+}
+.member-tag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  font-weight: 600;
+  display: inline-block;
+  line-height: 1.2;
+  align-self: center;
+}
+.member-tag.SVIP {
+  background-color: #fee2e2;
+  color: #ef4444;
+}
+.member-tag.VIP {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+.member-tag.NORMAL {
+  background-color: #dbeafe;
+  color: #2563eb;
 }
 .phone {
   font-size: 24rpx;

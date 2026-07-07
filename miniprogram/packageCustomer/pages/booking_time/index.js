@@ -70,17 +70,59 @@ Page({
     const slots = [];
     let startHour = 10;
     let startMin = 0;
+    let endHour = 20;
+    let endMin = 0;
     
-    // 初始化所有槽位为可用
-    for(let i=0; i<21; i++) { // 10:00 to 20:00
-      const h = String(startHour).padStart(2, '0');
-      const m = String(startMin).padStart(2, '0');
-      slots.push({ time: `${h}:${m}`, disabled: false });
+    if (this.data.selectedTech) {
+      const tech = this.data.techs.find(t => t._id === this.data.selectedTech);
+      if (tech) {
+        if (tech.workStart) {
+          const parts = tech.workStart.split(':');
+          if (parts.length >= 2) {
+            startHour = parseInt(parts[0], 10);
+            startMin = parseInt(parts[1], 10);
+          }
+        }
+        if (tech.workEnd) {
+          const parts = tech.workEnd.split(':');
+          if (parts.length >= 2) {
+            endHour = parseInt(parts[0], 10);
+            endMin = parseInt(parts[1], 10);
+          }
+        }
+      }
+    }
+
+    let curHour = startHour;
+    let curMin = startMin;
+    
+    const now = new Date();
+    let y = now.getFullYear();
+    let m = String(now.getMonth() + 1).padStart(2, '0');
+    let d = String(now.getDate()).padStart(2, '0');
+    const todayStr = `${y}-${m}-${d}`;
+    const isToday = this.data.selectedDate === todayStr;
+    const curH = now.getHours();
+    const curM = now.getMinutes();
+
+    while (curHour < endHour || (curHour === endHour && curMin <= endMin)) {
+      const hStr = String(curHour).padStart(2, '0');
+      const mStr = String(curMin).padStart(2, '0');
+      const timeStr = `${hStr}:${mStr}`;
       
-      startMin += 30;
-      if (startMin >= 60) {
-        startHour += 1;
-        startMin = 0;
+      let disabled = false;
+      if (isToday) {
+        if (curHour < curH || (curHour === curH && curMin <= curM)) {
+          disabled = true;
+        }
+      }
+      
+      slots.push({ time: timeStr, disabled });
+      
+      curMin += 30;
+      if (curMin >= 60) {
+        curHour += 1;
+        curMin = 0;
       }
     }
 
@@ -94,9 +136,35 @@ Page({
           date: this.data.selectedDate
         }).get();
 
-        const bookedTimes = bookingRes.data.map(b => b.time);
+        const timeToMins = (tStr) => {
+          const [h, m] = tStr.split(':').map(Number);
+          return h * 60 + m;
+        };
+
+        const currentDuration = this.data.service ? Number(this.data.service.duration) : 60;
+        const workEndMins = endHour * 60 + endMin;
+
         slots.forEach(slot => {
-          if (bookedTimes.includes(slot.time)) {
+          const slotStart = timeToMins(slot.time);
+          const slotEnd = slotStart + currentDuration;
+
+          // Check if slot exceeds work hours
+          if (slotEnd > workEndMins) {
+            slot.disabled = true;
+            return;
+          }
+
+          // Check overlaps with existing bookings
+          const hasOverlap = bookingRes.data.some(b => {
+            const bStart = timeToMins(b.time);
+            const bDuration = Number(b.duration) || 60; // fallback to 60 mins
+            const bEnd = bStart + bDuration;
+            
+            // Overlap condition: S1 < E2 && S2 < E1
+            return slotStart < bEnd && bStart < slotEnd;
+          });
+
+          if (hasOverlap) {
             slot.disabled = true;
           }
         });
@@ -179,6 +247,7 @@ Page({
           time: selectedTime,
           type: 'normal',
           customerName: userInfo.name,
+          duration: service ? Number(service.duration) : 60,
           createTime: db.serverDate()
         }
       });

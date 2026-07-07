@@ -10,11 +10,7 @@ Page({
   },
   navTo(e) {
     const type = e.currentTarget.dataset.type;
-    if (type === 'coupon') {
-      wx.navigateTo({ url: '/packageAdmin/pages/coupon_edit/index' });
-    } else {
-      wx.showToast({ title: '开发中: ' + type, icon: 'none' });
-    }
+    wx.showToast({ title: '开发中: ' + type, icon: 'none' });
   },
   stopAct() {
     wx.showModal({
@@ -32,13 +28,11 @@ Page({
   },
   createAct() {
     wx.showActionSheet({
-      itemList: ['发优惠券', '建拼团', '秒杀活动'],
+      itemList: ['建拼团', '秒杀活动'],
       success: (res) => {
         if (res.tapIndex === 0) {
-          wx.navigateTo({ url: '/packageAdmin/pages/coupon_edit/index' });
-        } else if (res.tapIndex === 1) {
           wx.navigateTo({ url: '/packageAdmin/pages/group_edit/index' });
-        } else if (res.tapIndex === 2) {
+        } else if (res.tapIndex === 1) {
           wx.navigateTo({ url: '/packageAdmin/pages/seckill_edit/index' });
         }
       }

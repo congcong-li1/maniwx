@@ -8,6 +8,7 @@ Page({
     totalPrice: '179.00',
     discountPrice: '17.90',
     actualPrice: '151.10',
+    discountLabel: '无折扣',
     remark: '',
     payMethod: 'wechat',
     balance: '0.00'
@@ -28,10 +29,28 @@ Page({
     this.data.goods.forEach(item => {
       total += (Number(item.price) * item.count);
     });
+
+    const userInfo = wx.getStorageSync('userInfo') || {};
+    const level = userInfo.level || 'NORMAL';
+    let discountRatio = 0.0;
+    let discountLabel = '无折扣';
+    
+    if (level === 'SVIP') {
+      discountRatio = 0.2; // 8折
+      discountLabel = '8折';
+    } else if (level === 'VIP') {
+      discountRatio = 0.1; // 9折
+      discountLabel = '9折';
+    }
+
+    const discountPrice = total * discountRatio;
+    const actualPrice = total - discountPrice;
+
     this.setData({
       totalPrice: total.toFixed(2),
-      discountPrice: (total * 0.1).toFixed(2), // Mock 10% discount for demo
-      actualPrice: (total * 0.9).toFixed(2)
+      discountLabel,
+      discountPrice: discountPrice.toFixed(2),
+      actualPrice: actualPrice.toFixed(2)
     });
   },
   goBack() {

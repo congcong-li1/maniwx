@@ -9,7 +9,10 @@ Page({
     },
     showDialog: false,
     targetUser: null,
-    amount: ''
+    amount: '',
+    giftAmount: '',
+    giftVoucherTitle: '',
+    giftVoucherCount: ''
   },
   onShow() {
     this.loadData();
@@ -19,16 +22,22 @@ Page({
     const db = wx.cloud.database();
     const _ = db.command;
     try {
-      let q = {};
+      let q = { role: 'customer' };
       if (this.data.keyword) {
-        q = _.or([
-          { phone: db.RegExp({ regexp: this.data.keyword, options: 'i' }) },
-          { nickname: db.RegExp({ regexp: this.data.keyword, options: 'i' }) }
+        q = _.and([
+          { role: 'customer' },
+          _.or([
+            { phone: db.RegExp({ regexp: this.data.keyword, options: 'i' }) },
+            { nickname: db.RegExp({ regexp: this.data.keyword, options: 'i' }) }
+          ])
         ]);
       }
       
       const res = await db.collection('users').where(q).orderBy('createTime', 'desc').get();
-      const members = res.data;
+      const members = res.data.map(m => ({
+        ...m,
+        balance: m.balance !== undefined && m.balance !== null ? Number(m.balance).toFixed(2) : '0.00'
+      }));
       
       // Calculate stats if not searching
       if (!this.data.keyword) {
@@ -76,14 +85,37 @@ Page({
     this.setData({
       targetUser: user,
       amount: '',
+      giftAmount: '',
+      giftVoucherTitle: '',
+      giftVoucherCount: '',
       showDialog: true
     });
   },
   onDialogClose() {
-    this.setData({ showDialog: false, targetUser: null, amount: '' });
+    this.setData({ showDialog: false, targetUser: null, amount: '', giftAmount: '', giftVoucherTitle: '', giftVoucherCount: '' });
+  },
+  onAmountChange(e) {
+    this.setData({ amount: e.detail });
+  },
+  onGiftAmountChange(e) {
+    this.setData({ giftAmount: e.detail });
+  },
+  onGiftVoucherTitleChange(e) {
+    this.setData({ giftVoucherTitle: e.detail });
+  },
+  onGiftVoucherCountChange(e) {
+    this.setData({ giftVoucherCount: e.detail });
   },
   async onConfirmRecharge() {
     const amountNum = Number(this.data.amount);
+    const giftNum = Number(this.data.giftAmount || 0);
+    console.log('[DEBUG] 准备充值:', {
+      phone: this.data.targetUser.phone,
+      amount: amountNum,
+      giftAmount: giftNum,
+      giftVoucherTitle: this.data.giftVoucherTitle,
+      giftVoucherCount: this.data.giftVoucherCount
+    });
     if (!this.data.amount || amountNum <= 0) {
       wx.showToast({ title: '请输入有效的充值金额', icon: 'none' });
       return;
@@ -96,6 +128,9 @@ Page({
         data: {
           targetPhone: this.data.targetUser.phone,
           amount: amountNum,
+          giftAmount: giftNum,
+          giftVoucherTitle: this.data.giftVoucherTitle,
+          giftVoucherCount: this.data.giftVoucherCount,
           type: 'RECHARGE'
         }
       });

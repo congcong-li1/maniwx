@@ -18,7 +18,10 @@
     <view class="asset-box">
       <view class="asset-title">当前余额 (元)</view>
       <view class="asset-val">{{member.balance || '0.00'}}</view>
-      <van-button size="mini" type="primary" plain bindtap="adjustBalance">调额</van-button>
+      <view class="action-row" style="display: flex; justify-content: center; gap: 20rpx; margin-top: 10rpx;">
+        <van-button size="mini" type="primary" plain bindtap="adjustBalance">调额</van-button>
+        <van-button size="mini" type="warning" plain bindtap="onTapGiftVoucher">赠送卡券</van-button>
+      </view>
     </view>
   </view>
 
@@ -37,6 +40,13 @@
   <van-dialog use-slot title="{{adjustTitle}}" show="{{ showAdjust }}" show-cancel-button bind:close="onClose" bind:confirm="onConfirm">
     <van-field label="增减值" type="number" value="{{ adjustAmount }}" placeholder="输入正负数值，如 -50 或 100" bind:change="onAmountChange" />
     <van-field label="操作备注" type="textarea" value="{{ adjustReason }}" placeholder="请输入调账原因" bind:change="onReasonChange" />
+  </van-dialog>
+
+  <van-dialog use-slot title="赠送卡券/服务券" show="{{ showGiftDialog }}" show-cancel-button bind:close="onGiftClose" bind:confirm="onGiftConfirm" confirm-button-color="var(--theme-color)">
+    <view style="padding: 20rpx 0;">
+      <van-field label="卡券名称" value="{{ voucherTitle }}" placeholder="如: 单次美睫体验券" bind:change="onVoucherTitleChange" border="{{ false }}" />
+      <van-field label="可用次数" type="number" value="{{ voucherCount }}" placeholder="请输入卡券可用次数，默认 1" bind:change="onVoucherCountChange" border="{{ false }}" />
+    </view>
   </van-dialog>
 
 </view>

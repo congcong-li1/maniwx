@@ -1,55 +1,107 @@
 Page({
   data: {
     staffInfo: {
-      name: 'Amy',
-      avatar: 'https://via.placeholder.com/100/FFF0F5/FFB3C6?text=Amy',
-      roleDesc: '高级美甲师'
+      name: '技师',
+      avatar: 'https://via.placeholder.com/100/FFF0F5/FFB3C6?text=Staff',
+      roleDesc: '美业技师'
     },
-    todayOrders: 5,
-    pendingOrders: 3,
-    completedOrders: 2,
-    todos: [
-      { id: 'o1', time: '10:00', customerName: '王女士', isVip: true, serviceName: '法式婴儿白修甲', status: 'pending', statusDesc: '待核销' },
-      { id: 'o2', time: '14:30', customerName: '李小姐', isVip: false, serviceName: '极光闪钻定制', status: 'pending', statusDesc: '待核销' },
-      { id: 'o3', time: '16:00', customerName: '陈女士', isVip: true, serviceName: '冰透裸色渐变', status: 'done', statusDesc: '已核销' }
-    ]
+    todayOrders: 0,
+    pendingOrders: 0,
+    completedOrders: 0,
+    todos: []
   },
-  onLoad() {
-    // 拉取员工数据与排班
+  onShow() {
+    this.loadData();
+  },
+  async loadData() {
+    if (!wx.cloud) return;
+    const db = wx.cloud.database();
+    const _ = db.command;
+    const userInfo = wx.getStorageSync('userInfo');
+    if (!userInfo) return;
+    
+    this.setData({
+      staffInfo: {
+        name: userInfo.name || userInfo.nickname || '店员',
+        avatar: userInfo.avatar || userInfo.avatarUrl || 'https://via.placeholder.com/100/FFF0F5/FFB3C6?text=Staff',
+        roleDesc: userInfo.title || '美业技师'
+      }
+    });
+
+    try {
+      const now = new Date();
+      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      
+      const orderRes = await db.collection('order').where({
+        techId: userInfo._id,
+        createTime: _.gte(db.serverDate({ offset: startOfDay.getTime() - Date.now() }))
+      }).get();
+
+      let pending = 0;
+      let completed = 0;
+      const todos = orderRes.data.map(o => {
+        if (o.status === 'PENDING_SERVICE') pending++;
+        if (o.status === 'COMPLETED') completed++;
+        
+        const d = new Date(o.createTime);
+        const time = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+        
+        return {
+          id: o._id,
+          time: o.bookingTime || time,
+          customerName: o.userName || o.userPhone || '散客',
+          isVip: true, 
+          serviceName: o.itemName || '预约服务',
+          status: o.status === 'PENDING_SERVICE' ? 'pending' : (o.status === 'COMPLETED' ? 'done' : 'other'),
+          statusDesc: o.status === 'PENDING_SERVICE' ? '待核销' : (o.status === 'COMPLETED' ? '已核销' : '其他')
+        };
+      }).filter(t => t.status === 'pending' || t.status === 'done');
+
+      // Sort by time
+      todos.sort((a, b) => a.time.localeCompare(b.time));
+
+      this.setData({
+        todos,
+        todayOrders: pending + completed,
+        pendingOrders: pending,
+        completedOrders: completed
+      });
+    } catch(e) {
+      console.error(e);
+    }
   },
   goBack() {
     wx.navigateBack();
   },
   scanToVerify() {
-    wx.scanCode({
-      success: (res) => {
-        wx.showToast({ title: '核销码: ' + res.result, icon: 'none' });
-      },
-      fail: () => {
-        wx.showToast({ title: '扫码失败或取消', icon: 'none' });
-      }
-    });
+    wx.navigateTo({ url: '/packageStaff/pages/verify/index' });
   },
   onVerifyManual(e) {
     const id = e.currentTarget.dataset.id;
     wx.showModal({
       title: '确认核销',
-      content: '是否确认已完成该服务？',
-      success: (res) => {
+      content: '完成服务后将自动从顾客余额扣除尾款，是否确认？',
+      success: async (res) => {
         if (res.confirm) {
-          const todos = this.data.todos.map(t => {
-            if (t.id === id) {
-              t.status = 'done';
-              t.statusDesc = '已核销';
+          wx.showLoading({ title: '核销中' });
+          try {
+            const resp = await wx.cloud.callFunction({
+              name: 'completeOrder',
+              data: { orderId: id }
+            });
+            wx.hideLoading();
+            if (resp.result && resp.result.success) {
+              const deducted = resp.result.remainingDeducted;
+              wx.showToast({ title: `核销成功${deducted > 0 ? '，已扣尾款'+deducted+'元' : ''}`, icon: 'none', duration: 2000 });
+              this.loadData();
+            } else {
+              wx.showModal({ title: '核销失败', content: resp.result?.msg || '未知错误', showCancel: false });
             }
-            return t;
-          });
-          this.setData({ 
-            todos,
-            pendingOrders: this.data.pendingOrders - 1,
-            completedOrders: this.data.completedOrders + 1
-          });
-          wx.showToast({ title: '核销成功' });
+          } catch(e) {
+            wx.hideLoading();
+            console.error(e);
+            wx.showToast({ title: '调用失败', icon: 'none' });
+          }
         }
       }
     });

@@ -11,13 +11,15 @@ exports.main = async (event, context) => {
   const wxContext = cloud.getWXContext()
   const operatorOpenid = wxContext.OPENID
   
-  const { targetPhone, amount, type } = event
+  const { targetPhone, amount, giftAmount, type } = event
   
   if (!targetPhone || amount === undefined || !type) {
     return { success: false, msg: 'Missing parameters' }
   }
 
   const numAmount = Number(amount)
+  const numGift = Number(giftAmount || 0)
+  const totalAdd = numAmount + numGift
   
   try {
     // 查找目标用户
@@ -33,7 +35,7 @@ exports.main = async (event, context) => {
     const currentBalance = Number(targetUser.balance || 0)
     
     // 如果是扣款，检查余额是否充足
-    if (type === 'CONSUME' && currentBalance + numAmount < 0) {
+    if (type === 'CONSUME' && currentBalance + totalAdd < 0) {
       return { success: false, msg: '余额不足' }
     }
     
@@ -48,16 +50,47 @@ exports.main = async (event, context) => {
         createTime: db.serverDate()
       }
     })
+
+    // 写入赠送金额流水
+    if (numGift > 0) {
+      await db.collection('balance_log').add({
+        data: {
+          _openid: targetUser._openid,
+          phone: targetPhone,
+          amount: numGift,
+          type: 'RECHARGE_GIFT',
+          operatorOpenid: operatorOpenid,
+          createTime: db.serverDate()
+        }
+      })
+    }
     
-    // 更新用户表余额 (使用原子更新更安全，或者直接设置计算后的值)
-    // 注意：微信小程序的 db.command.inc 不能对不存在的字段或者字符串类型很好地工作
-    // 为了保险起见，如果旧的是字符串，我们直接用计算好的新数字去 set
-    const newBalance = currentBalance + numAmount
+    // 更新用户表余额
+    const newBalance = currentBalance + totalAdd
     await db.collection('users').doc(targetUser._id).update({
       data: {
         balance: newBalance.toFixed(2)
       }
     })
+
+    // 写入赠送卡券记录 (如果在云端环境直接写入，可绕过一切客户端权限限制)
+    const { giftVoucherTitle, giftVoucherCount } = event
+    if (giftVoucherTitle && giftVoucherTitle.trim()) {
+      const countNum = Number(giftVoucherCount) || 1
+      await db.collection('user_vouchers').add({
+        data: {
+          userId: targetUser._id,
+          userPhone: targetPhone,
+          userName: targetUser.nickname || '顾客',
+          title: giftVoucherTitle.trim(),
+          totalCount: countNum,
+          remainingCount: countNum,
+          status: 'unused',
+          createTime: db.serverDate(),
+          source: 'RECHARGE'
+        }
+      })
+    }
     
     return { 
       success: true, 

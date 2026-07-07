@@ -7,7 +7,6 @@
 
   <van-cell-group inset custom-class="info-group">
     <van-cell title="官方微信" value="Meiye_Official" is-link />
-    <van-cell title="客服热线" value="400-888-8888" is-link />
     <van-cell title="商务合作" value="bd@meiye.com" is-link />
   </van-cell-group>
 

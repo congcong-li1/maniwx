@@ -1,35 +1,61 @@
 Page({
   data: {
     currentTab: 'unused',
-    allCoupons: [
-      { id: 'c1', name: '新人专享代金券', amount: '50', minPoint: '100', expireTime: '2026-12-31', desc: '全场通用（除特价商品）', status: 'unused' },
-      { id: 'c2', name: '美甲项目立减券', amount: '20', minPoint: '99', expireTime: '2026-08-01', desc: '限指定美甲项目可用', status: 'unused' },
-      { id: 'c3', name: '商城满减券', amount: '10', minPoint: '59', expireTime: '2026-01-01', desc: '仅限商城实物商品', status: 'used' }
-    ],
-    filteredCoupons: []
+    vouchers: [],
+    showCodeDialog: false,
+    currentCode: ''
   },
-  onLoad() {
-    this.filterCoupons(this.data.currentTab);
+  onShow() {
+    this.loadVouchers();
+  },
+  async loadVouchers() {
+    if (!wx.cloud) return;
+    wx.showLoading({ title: '加载中...' });
+    try {
+      const db = wx.cloud.database();
+      const userInfo = wx.getStorageSync('userInfo');
+      if (!userInfo || !userInfo._id) return;
+      
+      const res = await db.collection('user_vouchers')
+        .where({
+          userId: userInfo._id,
+          status: this.data.currentTab
+        })
+        .orderBy('createTime', 'desc')
+        .get();
+        
+      const vouchers = res.data.map(v => {
+        const d = new Date(v.createTime);
+        const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
+        return {
+          ...v,
+          timeStr: `${y}-${m}-${day}`
+        };
+      });
+      
+      this.setData({ vouchers });
+    } catch(e) {
+      console.error(e);
+    }
+    wx.hideLoading();
   },
   goBack() {
     wx.navigateBack();
   },
   switchTab(e) {
     const type = e.currentTarget.dataset.type;
-    this.setData({ currentTab: type });
-    this.filterCoupons(type);
+    this.setData({ currentTab: type }, this.loadVouchers);
   },
-  filterCoupons(type) {
-    const all = this.data.allCoupons;
-    if (type === 'unused') {
-      this.setData({ filteredCoupons: all.filter(c => c.status === 'unused') });
-    } else {
-      this.setData({ filteredCoupons: all.filter(c => c.status !== 'unused') });
-    }
-  },
-  goUse() {
-    wx.switchTab({
-      url: '/pages/booking/index'
+  showVerifyCode(e) {
+    const item = e.currentTarget.dataset.item;
+    // Use last 6 chars of the document ID as verification code
+    const code = item._id.substring(item._id.length - 6).toUpperCase();
+    this.setData({
+      showCodeDialog: true,
+      currentCode: code
     });
+  },
+  onCodeClose() {
+    this.setData({ showCodeDialog: false, currentCode: '' });
   }
 });

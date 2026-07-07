@@ -12,7 +12,8 @@ Page({
     allServices: [],
     services: [], // currently selectable services for the selected store
     roleLabels: [],
-    roleValues: []
+    roleValues: [],
+    activeTab: 'ALL'
   },
   onLoad() {
     const userInfo = wx.getStorageSync('userInfo') || {};
@@ -62,9 +63,17 @@ Page({
       });
 
       // Local keyword filter
-      const filteredList = this.data.keyword 
+      let filteredList = this.data.keyword 
         ? list.filter(u => u.name.includes(this.data.keyword))
         : list;
+
+      // Local role filter
+      if (this.data.activeTab !== 'ALL') {
+        filteredList = filteredList.filter(u => {
+          const role = u.role || 'customer';
+          return role === this.data.activeTab;
+        });
+      }
 
       this.setData({ 
         staffList: filteredList,
@@ -82,6 +91,10 @@ Page({
   onSearch() {
     this.loadData();
   },
+  onTabChange(e) {
+    this.setData({ activeTab: e.detail.name });
+    this.loadData();
+  },
   editStaff(e) {
     const index = e.currentTarget.dataset.index;
     const user = this.data.staffList[index];
@@ -89,6 +102,8 @@ Page({
     
     // Fallbacks
     form.serviceIds = form.serviceIds || [];
+    form.workStart = form.workStart || '10:00';
+    form.workEnd = form.workEnd || '20:00';
     if (form.storeId) {
       const store = this.data.stores.find(s => s._id === form.storeId);
       if (store) form.storeName = store.name;
@@ -133,6 +148,12 @@ Page({
   onServiceChange(e) {
     this.setData({ 'currentForm.serviceIds': e.detail });
   },
+  onWorkStartChange(e) {
+    this.setData({ 'currentForm.workStart': e.detail.value });
+  },
+  onWorkEndChange(e) {
+    this.setData({ 'currentForm.workEnd': e.detail.value });
+  },
   toggleService(e) {
     const { name } = e.currentTarget.dataset;
     let ids = this.data.currentForm.serviceIds || [];
@@ -157,7 +178,9 @@ Page({
         desc: currentForm.desc || '',
         role: currentForm.role || 'customer',
         storeId: currentForm.storeId || '',
-        serviceIds: currentForm.serviceIds || []
+        serviceIds: currentForm.serviceIds || [],
+        workStart: currentForm.workStart || '10:00',
+        workEnd: currentForm.workEnd || '20:00'
       };
 
       const res = await wx.cloud.callFunction({

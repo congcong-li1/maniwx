@@ -38,10 +38,6 @@
   <view class="bottom-bar">
     <view class="bar-left">
       <view class="action-icon">
-        <van-icon name="chat-o" size="24px" />
-        <text>客服</text>
-      </view>
-      <view class="action-icon">
         <van-icon name="star-o" size="24px" />
         <text>收藏</text>
       </view>

@@ -5,6 +5,13 @@
     </van-search>
   </view>
 
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" color="#1f1f1f">
+    <van-tab title="全部" name="ALL"></van-tab>
+    <van-tab title="店长" name="manager"></van-tab>
+    <van-tab title="技师" name="staff"></van-tab>
+    <van-tab title="顾客" name="customer"></van-tab>
+  </van-tabs>
+
   <view class="staff-list">
     <view class="staff-card" wx:for="{{staffList}}" wx:key="_id">
       <view class="card-header">
@@ -48,6 +55,24 @@
         <block wx:if="{{currentForm.role === 'staff' || currentForm.role === 'manager'}}">
           <van-field label="对外头衔" value="{{currentForm.title}}" placeholder="如: 高级美甲师" bind:change="onInput" data-field="title" />
           <van-field label="个人简介" value="{{currentForm.desc}}" placeholder="简短介绍..." bind:change="onInput" data-field="desc" />
+          <picker mode="time" value="{{currentForm.workStart || '10:00'}}" bindchange="onWorkStartChange">
+            <view class="time-picker-cell">
+              <text class="time-picker-label">日常上班时间</text>
+              <view class="time-picker-value">
+                <text>{{currentForm.workStart || '10:00'}}</text>
+                <van-icon name="arrow" color="#969799" size="16px" style="margin-left: 8rpx;" />
+              </view>
+            </view>
+          </picker>
+          <picker mode="time" value="{{currentForm.workEnd || '20:00'}}" bindchange="onWorkEndChange">
+            <view class="time-picker-cell">
+              <text class="time-picker-label">日常下班时间</text>
+              <view class="time-picker-value">
+                <text>{{currentForm.workEnd || '20:00'}}</text>
+                <van-icon name="arrow" color="#969799" size="16px" style="margin-left: 8rpx;" />
+              </view>
+            </view>
+          </picker>
           
           <view style="padding: 20rpx 32rpx; font-size: 28rpx; color: #666; background: #f7f8fa;">可做服务项目 (绑定技能)</view>
           

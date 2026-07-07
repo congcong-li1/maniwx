@@ -7,7 +7,10 @@ Page({
     adjustTitle: '',
     adjustAmount: '',
     adjustReason: '',
-    adjustType: '' // 'balance' or 'points'
+    adjustType: '', // 'balance' or 'points'
+    showGiftDialog: false,
+    voucherTitle: '',
+    voucherCount: ''
   },
   onLoad(options) {
     if (options.id) {
@@ -96,6 +99,57 @@ Page({
     } catch(e) {
       wx.hideLoading();
       wx.showToast({ title: '处理失败', icon: 'none' });
+    }
+  },
+  onTapGiftVoucher() {
+    this.setData({
+      showGiftDialog: true,
+      voucherTitle: '',
+      voucherCount: ''
+    });
+  },
+  onVoucherTitleChange(e) {
+    this.setData({ voucherTitle: e.detail });
+  },
+  onVoucherCountChange(e) {
+    this.setData({ voucherCount: e.detail });
+  },
+  onGiftClose() {
+    this.setData({ showGiftDialog: false, voucherTitle: '', voucherCount: '' });
+  },
+  async onGiftConfirm() {
+    const { voucherTitle, voucherCount, member } = this.data;
+    if (!voucherTitle.trim()) {
+      wx.showToast({ title: '请输入卡券名称', icon: 'none' });
+      return;
+    }
+    const countNum = parseInt(voucherCount) || 1;
+    wx.showLoading({ title: '处理中...', mask: true });
+    try {
+      const db = wx.cloud.database();
+      await db.collection('user_vouchers').add({
+        data: {
+          userId: member._id,
+          userPhone: member.phone,
+          userName: member.nickname || '顾客',
+          title: voucherTitle,
+          totalCount: countNum,
+          remainingCount: countNum,
+          status: 'unused',
+          createTime: db.serverDate()
+        }
+      });
+      wx.hideLoading();
+      wx.showToast({ title: '赠送成功', icon: 'success' });
+      this.setData({ showGiftDialog: false });
+    } catch(e) {
+      wx.hideLoading();
+      console.error(e);
+      wx.showModal({
+        title: '卡券赠送失败',
+        content: '原因: ' + (e.message || JSON.stringify(e)) + '\n(请检查云开发控制台是否创建了 user_vouchers 集合，且设置了读写权限)',
+        showCancel: false
+      });
     }
   }
 });

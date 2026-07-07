@@ -33,8 +33,7 @@
     <view class="info-section">
       <van-cell-group inset>
         <van-cell title="商品总价" value="¥{{totalPrice}}" />
-        <van-cell title="优惠券" is-link value="-¥10.00" />
-        <van-cell title="会员抵扣 (9折)" value="-¥{{discountPrice}}" />
+        <van-cell title="会员抵扣 ({{discountLabel || '无折扣'}})" value="-¥{{discountPrice}}" />
         <van-cell title="备注" is-link value="{{remark || '无'}}" bindtap="addRemark" />
       </van-cell-group>
     </view>

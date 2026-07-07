@@ -7,26 +7,40 @@
   </view>
 
   <scroll-view scroll-y class="coupon-list">
-    <view class="coupon-card {{item.status !== 'unused' ? 'disabled' : ''}}" wx:for="{{filteredCoupons}}" wx:key="id">
-      <view class="coupon-left">
-        <view class="coupon-price">
-          <text class="symbol">¥</text>{{item.amount}}
-        </view>
-        <view class="coupon-condition">满{{item.minPoint}}可用</view>
+    <view class="coupon-card {{item.status !== 'unused' ? 'disabled' : ''}}" wx:for="{{vouchers}}" wx:key="_id">
+      <view class="coupon-left" style="background: var(--theme-color-light); color: var(--theme-color); font-size: 40rpx; display: flex; align-items: center; justify-content: center;">
+        <van-icon name="coupon-o" size="36px" />
       </view>
-      <view class="coupon-right">
-        <view class="coupon-name">{{item.name}}</view>
-        <view class="coupon-time">有效期至 {{item.expireTime}}</view>
-        <view class="coupon-desc">{{item.desc}}</view>
+      <view class="coupon-right" style="padding-left: 20rpx;">
+        <view class="coupon-name">{{item.title}}</view>
+        <view class="coupon-time">赠送日期: {{item.timeStr}}</view>
+        <view class="coupon-desc" style="color: var(--theme-color); font-weight: bold;">
+          可用次数: {{item.remainingCount !== undefined ? item.remainingCount : 1}} 次 / 共 {{item.totalCount !== undefined ? item.totalCount : 1}} 次
+        </view>
       </view>
       <view class="coupon-action" wx:if="{{item.status === 'unused'}}">
-        <view class="btn-use" bindtap="goUse">去使用</view>
+        <view class="btn-use" bindtap="showVerifyCode" data-item="{{item}}">使用</view>
       </view>
-      <image src="/images/used-stamp.png" class="stamp" wx:if="{{item.status === 'used'}}" />
     </view>
 
-    <view wx:if="{{filteredCoupons.length === 0}}" class="empty-state">
-      <van-empty description="暂无优惠券" />
+    <view wx:if="{{vouchers.length === 0}}" class="empty-state">
+      <van-empty description="暂无服务券" />
     </view>
   </scroll-view>
+
+  <van-dialog
+    use-slot
+    title="卡券核销码"
+    show="{{ showCodeDialog }}"
+    confirm-button-text="关闭"
+    bind:close="onCodeClose"
+    confirm-button-color="var(--theme-color)"
+  >
+    <view style="padding: 50rpx; text-align: center;">
+      <view style="font-size: 26rpx; color: #999; margin-bottom: 20rpx;">请向店员出示此 6 位核销码</view>
+      <view style="font-size: 64rpx; font-weight: bold; color: var(--theme-color); letter-spacing: 6rpx; background: #f9f9f9; padding: 30rpx; border-radius: 12rpx; border: 2rpx dashed #ddd;">
+        {{currentCode}}
+      </view>
+    </view>
+  </van-dialog>
 </view>

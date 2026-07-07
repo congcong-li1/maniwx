@@ -4,7 +4,7 @@
     <view class="section-title">基础配置</view>
     <van-cell-group inset>
       <van-cell title="品牌名称" value="{{settings.name}}" is-link bindtap="editField" data-field="name" data-title="品牌名称" />
-      <van-cell title="客服电话" value="{{settings.phone}}" is-link bindtap="editField" data-field="phone" data-title="客服电话" />
+      <van-cell title="联系电话" value="{{settings.phone}}" is-link bindtap="editField" data-field="phone" data-title="联系电话" />
       <van-cell title="退款规则" value="{{settings.refund}}" is-link bindtap="editField" data-field="refund" data-title="退款规则" />
     </van-cell-group>
 

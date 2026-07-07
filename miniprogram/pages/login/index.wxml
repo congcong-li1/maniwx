@@ -9,8 +9,8 @@
 
   <view class="login-content" style="padding-top: {{statusBarHeight + navBarHeight}}px;">
     <view class="logo-box">
-      <image class="logo" src="https://via.placeholder.com/160/FFF0F5/FFB3C6?text=LOGO" />
-      <view class="brand-name">Beauty Salon</view>
+      <image class="logo" src="/assets/logo.png" />
+      <view class="brand-name">Elite Services</view>
     </view>
 
     <view class="form-card">

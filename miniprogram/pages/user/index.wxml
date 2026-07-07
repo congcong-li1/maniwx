@@ -9,7 +9,7 @@
     <view class="user-info" wx:else>
       <image class="avatar" src="{{userInfo.avatarUrl || 'https://via.placeholder.com/120/FFF0F5/FFB3C6?text=User'}}" />
       <view class="info-content">
-        <view class="nickname">{{userInfo.nickName || '美业VIP'}}</view>
+        <view class="nickname">{{userInfo.nickname || '美业VIP'}}</view>
         <view class="vip-badge">
           <van-icon name="gem" color="#FFE4A0" />
           <text>{{userInfo.vipLevel || '银卡会员'}}</text>
@@ -30,9 +30,9 @@
           <view class="asset-val">{{userInfo.balance || '0.00'}}</view>
           <view class="asset-label">余额</view>
         </view>
-        <view class="asset-item">
-          <view class="asset-val">{{userInfo.coupons || '0'}}</view>
-          <view class="asset-label">优惠券</view>
+        <view class="asset-item" bindtap="goVoucherList">
+          <view class="asset-val">{{voucherCount || '0'}}</view>
+          <view class="asset-label">卡券包</view>
         </view>
       </view>
     </view>
@@ -66,7 +66,6 @@
     <van-cell-group inset>
       <van-cell title="我的尺码档案" icon="label-o" is-link url="/packageCustomer/pages/size_helper/index" />
       <van-cell title="我的秀场" icon="photo-o" is-link url="/packageCustomer/pages/my_posts/index" />
-      <van-cell title="联系客服" icon="service-o" is-link />
       <van-cell wx:if="{{isLogin}}" title="退出登录" icon="close" is-link bind:click="onLogout" />
     </van-cell-group>
   </view>
@@ -74,7 +73,36 @@
   <!-- 管理端入口 (仅管理员或员工可见) -->
   <view class="admin-entry" wx:if="{{role === 'admin' || role === 'staff' || role === 'manager'}}">
     <van-button type="primary" block color="var(--theme-color)" bindtap="switchRole">
-      切换至 {{roleName}}工作台
+      进入 {{roleName}} 工作台
     </van-button>
   </view>
+
+  <!-- 调试：超管切换用户 (仅真实的超管或当前已备份管理员身份时可见) -->
+  <view class="admin-entry" wx:if="{{userInfo.role === 'admin' || hasAdminBackup}}" style="margin-top: 20rpx; display: flex; flex-direction: column; gap: 15rpx;">
+    <van-button type="warning" plain block bindtap="showAdminUserSwitch" wx:if="{{userInfo.role === 'admin'}}">
+      调试：一键切换测试用户 (当前: {{userInfo.nickname}})
+    </van-button>
+    <van-button type="danger" plain block bindtap="restoreAdminUser" wx:if="{{hasAdminBackup}}">
+      调试：切回管理员身份
+    </van-button>
+  </view>
+
+  <van-dialog
+    use-slot
+    title="切换测试用户"
+    show="{{ showUserSwitchDialog }}"
+    show-cancel-button
+    bind:close="onUserSwitchClose"
+    bind:confirm="onUserSwitchConfirm"
+    confirm-button-color="var(--theme-color)"
+  >
+    <view style="padding: 20rpx 0;">
+      <van-field
+        label="手机号"
+        model:value="{{ switchUserPhone }}"
+        placeholder="请输入目标用户的手机号"
+        border="{{ false }}"
+      />
+    </view>
+  </van-dialog>
 </view>

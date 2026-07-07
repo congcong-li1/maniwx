@@ -1,4 +1,4 @@
-﻿Page({
+Page({
   data: {
     todayRevenue: '0.00',
     todayOrders: 0,
@@ -54,8 +54,9 @@
       let rev = 0;
       orderRes.data.forEach(o => rev += o.amount);
       
-      const memberRes = await db.collection('member').where({
+      const memberRes = await db.collection('users').where({
         storeId,
+        role: 'customer',
         createTime: _.gte(db.serverDate({ offset: startOfDay.getTime() - Date.now() }))
       }).count();
       

@@ -27,9 +27,7 @@
       <view class="info">
         <view class="name-row">
           <text class="name">{{item.nickname || '微信用户'}}</text>
-          <van-tag type="danger" wx:if="{{item.level === 'SVIP'}}">SVIP</van-tag>
-          <van-tag type="warning" wx:elif="{{item.level === 'VIP'}}">VIP</van-tag>
-          <van-tag type="primary" wx:else>普通</van-tag>
+          <text class="member-tag {{item.level || 'NORMAL'}}">{{item.level || '普通'}}</text>
         </view>
         <view class="phone">{{item.phone}}</view>
       </view>
@@ -64,12 +62,39 @@
     <view class="dialog-content" style="padding: 30rpx 40rpx;">
       <view class="dialog-tip" style="font-size: 26rpx; color: #666; margin-bottom: 20rpx; text-align: center;">当前余额: ¥{{targetUser.balance || '0.00'}}</view>
       <van-field
-        model:value="{{ amount }}"
+        value="{{ amount }}"
         type="digit"
         label="充值金额"
         placeholder="请输入金额 (元)"
         border="{{ false }}"
         input-align="right"
+        bind:change="onAmountChange"
+      />
+      <van-field
+        value="{{ giftAmount }}"
+        type="digit"
+        label="赠送金额"
+        placeholder="请输入赠送金额 (元)"
+        border="{{ false }}"
+        input-align="right"
+        bind:change="onGiftAmountChange"
+      />
+      <van-field
+        value="{{ giftVoucherTitle }}"
+        label="赠送卡券"
+        placeholder="赠送卡券名称 (可选)"
+        border="{{ false }}"
+        input-align="right"
+        bind:change="onGiftVoucherTitleChange"
+      />
+      <van-field
+        value="{{ giftVoucherCount }}"
+        type="number"
+        label="卡券次数"
+        placeholder="卡券可用次数 (可选，默认 1)"
+        border="{{ false }}"
+        input-align="right"
+        bind:change="onGiftVoucherCountChange"
       />
     </view>
   </van-dialog>
